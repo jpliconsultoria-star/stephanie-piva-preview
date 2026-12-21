@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelo 3B — App Vitrine Carrossel | Stephanie Piva Imóveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F4EFE5;
+      --surface: #FFFBF4;
+      --petrol: #11120D;
+      --petrol-dk: #090A07;
+      --terra: #565449;
+      --soft-accent: #8A8372;
+      --soft-bg: #ECE4D5;
+      --ink: #11120D;
+      --muted: #565449;
+      --border: #D8CFBC;
+      --on-primary: #FFFBF4;
+      --on-primary-muted: #D8CFBC;
+      --wa: #15803D;
+      --wa-h: #166534;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+      transition: background .2s, color .2s;
+    }
+    h1, h2, h3 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    /* Top bar compacto */
+    .top {
+      position: sticky; top: 0; z-index: 80;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand strong { display: block; font-size: 16px; color: var(--petrol); line-height: 1.1; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); }
+    .top-wa {
+      min-height: 40px; padding: 0 14px; border-radius: 999px;
+      background: var(--wa); color: #FFF; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .search-line { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .search-line input {
+      width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font: 400 14px 'DM Sans', sans-serif;
+    }
+    .filter-toggle {
+      min-height: 44px; padding: 0 14px; border-radius: 12px;
+      border: 1.5px solid var(--petrol); background: var(--surface); color: var(--petrol);
+      font: 700 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer; white-space: nowrap;
+    }
+    .filter-toggle.open { background: var(--petrol); color: var(--on-primary); }
+
+    /* Drawer expansível de filtros */
+    .filter-drawer {
+      display: none; margin-top: 10px; padding: 14px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      gap: 12px;
+    }
+    .filter-drawer.open { display: grid; }
+    .fd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fd-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .fd-group select {
+      width: 100%; min-height: 40px; padding: 0 10px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: 500 13px 'DM Sans', sans-serif;
+    }
+    .fd-checks { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; font-weight: 600; }
+    .fd-checks label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+    .fd-checks input { width: 17px; height: 17px; accent-color: var(--petrol); }
+    .fd-clear {
+      min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font: 600 12px 'Plus Jakarta Sans', sans-serif; cursor: pointer; justify-self: end;
+    }
+
+    /* Banner compacto da corretora */
+    .broker-strip { padding: 14px 0 4px; }
+    .broker-box {
+      background: var(--petrol); color: var(--on-primary); border-radius: 16px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .broker-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .broker-left img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--soft-accent); flex-shrink: 0; }
+    .broker-left h1 { font-size: 17px; line-height: 1.2; }
+    .broker-left p { font-size: 12px; color: var(--on-primary-muted); }
+
+    /* Feed com carrossel no card */
+    .feed { padding: 14px 0 28px; }
+    .feed-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--muted); font-weight: 600; flex-wrap: wrap; gap: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .carousel {
+      position: relative; aspect-ratio: 4/3; background: var(--petrol-dk); overflow: hidden;
+    }
+    .carousel-zoom {
+      position: absolute; inset: 0; border: 0; padding: 0; width: 100%; height: 100%;
+      background: transparent; cursor: zoom-in; display: block;
+    }
+    .carousel-zoom img { width: 100%; height: 100%; object-fit: cover; }
+    .c-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 36px; height: 36px; border-radius: 50%; border: 0;
+      background: rgba(17,18,13,.62); color: #FFF; font-size: 20px; line-height: 1;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .c-prev { left: 8px; }
+    .c-next { right: 8px; }
+    .c-badge {
+      position: absolute; left: 10px; top: 10px; z-index: 2;
+      background: var(--surface); color: var(--petrol); font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+    }
+    .c-counter {
+      position: absolute; right: 10px; top: 10px; z-index: 2;
+      background: var(--petrol-dk); color: var(--on-primary); font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; opacity: .9;
+    }
+    .c-dots {
+      position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 2;
+      display: flex; gap: 5px; background: rgba(0,0,0,.35); padding: 4px 8px; border-radius: 999px;
+    }
+    .c-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); }
+    .c-dot.active { background: #FFF; width: 16px; border-radius: 999px; }
+
+    .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price { font-size: 22px; font-weight: 800; color: var(--petrol); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .padrao-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--terra); color: #FFF; }
+    .c-title { font-size: 17px; font-weight: 700; color: var(--ink); margin: 4px 0 2px; line-height: 1.25; }
+    .c-loc { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .c-specs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .c-specs span { font-size: 12px; font-weight: 600; background: var(--soft-bg); color: var(--ink); padding: 4px 9px; border-radius: 8px; }
+    .c-actions { display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px; margin-top: auto; }
+    .btn {
+      min-height: 44px; border-radius: 12px; border: 0; cursor: pointer;
+      font: 700 13px 'Plus Jakarta Sans', sans-serif; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px;
+    }
+    .btn-sec { background: var(--soft-bg); color: var(--petrol); border: 1px solid var(--border); }
+    .btn-wa { background: var(--wa); color: #FFF; }
+    .btn-wa:hover { background: var(--wa-h); }
+
+    /* Formulários */
+    .forms-sec { padding: 12px 0 36px; }
+    .forms-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .f-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .f-card h2 { font-size: 19px; color: var(--petrol); margin-bottom: 4px; }
+    .f-card > p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .f-stack { display: grid; gap: 10px; }
+    .f-stack label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+    .f-stack input, .f-stack textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink); font: 400 14px 'DM Sans', sans-serif;
+    }
+    .f-stack textarea { min-height: 74px; resize: vertical; }
+    .ok-box { display: none; padding: 10px 12px; border-radius: 10px; background: #E7F6EC; color: #0F6A31; font-size: 13px; font-weight: 600; }
+    .ok-box.show { display: block; }
+
+    /* Sheet de detalhes */
+    .sheet {
+      display: none; position: fixed; inset: 0; z-index: 120;
+      background: var(--bg); overflow-y: auto; padding-bottom: 92px;
+    }
+    .sheet.active { display: block; }
+    .sheet-top {
+      position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 16px;
+    }
+    .sheet-back {
+      min-height: 40px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--petrol); font: 700 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+    }
+    .sheet-body { max-width: 820px; margin: 0 auto; padding: 14px 16px 24px; }
+    .sheet-photo {
+      width: 100%; height: clamp(240px, 46vh, 420px); background: var(--petrol-dk);
+      border-radius: 16px; overflow: hidden; border: 0; padding: 0; cursor: zoom-in;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sheet-photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .sheet-thumbs { display: flex; gap: 8px; margin: 10px 0 14px; overflow-x: auto; }
+    .sheet-thumb {
+      width: 86px; height: 62px; border-radius: 9px; overflow: hidden;
+      border: 2px solid transparent; padding: 0; background: none; flex: 0 0 auto; cursor: pointer;
+    }
+    .sheet-thumb[aria-current="true"] { border-color: var(--terra); }
+    .sheet-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .spec-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .spec-cell { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .spec-cell strong { display: block; font-size: 17px; color: var(--petrol); }
+    .spec-cell span { font-size: 11.5px; color: var(--muted); }
+    .sheet-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .sheet-footer {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;
+    }
+
+    /* Barra fixa inferior */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+    .bnav-item {
+      min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); border: 0; background: none; cursor: pointer;
+    }
+    .bnav-item.active { color: var(--petrol); font-weight: 700; }
+    .bnav-item.wa-item { color: var(--wa); }
+
+    footer { background: var(--petrol-dk); color: var(--on-primary-muted); padding: 24px 0; font-size: 12.5px; text-align: center; }
+    footer strong { color: var(--on-primary); }
+
+    /* Lightbox */
+    .lightbox { border: 0; padding: 0; background: transparent; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; overflow: hidden; }
+    .lightbox::backdrop { background: rgba(10,12,10,.95); }
+    .lb-img { position: absolute; inset: 0; margin: auto; max-width: 96vw; max-height: 82vh; object-fit: contain; }
+    .lb-btn {
+      position: absolute; z-index: 4; border: 0; border-radius: 50%;
+      width: 46px; height: 46px; background: var(--petrol); color: var(--on-primary); font-size: 22px; cursor: pointer; display: grid; place-items: center;
+    }
+    .lb-close { top: 14px; right: 14px; }
+    .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+    .lb-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px; color: #FFF; font-size: 13px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.85)); }
+
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .forms-grid { grid-template-columns: 1fr 1fr; }
+      .fd-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 980px) {
+      body { padding-bottom: 0; }
+      .bottom-nav { display: none; }
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .sheet-footer { max-width: 820px; left: 50%; transform: translateX(-50%); border-radius: 16px 16px 0 0; border: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div id="spBackBar" style="background:#0F172A;color:#F8FAFC;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;padding:9px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.14);"><a href="index.html" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;">← Voltar para Monte seu Site e marcar suas escolhas</a><span style="font-size:11px;color:#CBD5E1;white-space:nowrap;">Modelo 3B</span></div><script>if(window.self===window.top){document.getElementById("spBackBar").style.display="flex";}</script>
+
+  <header class="top" id="topo">
+    <div class="wrap">
+      <div class="top-row">
+        <a href="#topo" class="brand">
+          <span id="vLogo"></span>
+          <span><strong>Stephanie Piva</strong><span>CRECI-SP 000000-F</span></span>
+        </a>
+        <a href="#" class="top-wa" id="vTopWa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <div class="search-line">
+        <input type="text" id="vBusca" placeholder="Buscar bairro, edifício ou ref...">
+        <button type="button" class="filter-toggle" id="vFilterBtn">Filtros</button>
+      </div>
+      <div class="filter-drawer" id="vFilterDrawer">
+        <div class="fd-grid">
+          <div class="fd-group">
+            <label for="fTipo">Tipo</label>
+            <select id="fTipo">
+              <option value="">Todos</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="casa_bairro">Casa de bairro</option>
+              <option value="casa_condominio">Condomínio</option>
+            </select>
+          </div>
+          <div class="fd-group">
+            <label for="fPreco">Valor máximo</label>
+            <select id="fPreco">
+              <option value="">Qualquer</option>
+              <option value="400000">Até R$ 400 mil</option>
+              <option value="650000">Até R$ 650 mil</option>
+              <option value="900000">Até R$ 900 mil</option>
+            </select>
+          </div>
+          <div class="fd-group">
+            <label for="fDorms">Dormitórios</label>
+            <select id="fDorms">
+              <option value="0">Qualquer</option>
+              <option value="2">2 ou mais</option>
+              <option value="3">3 ou mais</option>
+            </select>
+          </div>
+          <div class="fd-group" style="display:flex;align-items:end;">
+            <button type="button" class="fd-clear" id="fLimpar" style="width:100%;">Limpar filtros</button>
+          </div>
+        </div>
+        <div class="fd-checks">
+          <label><input type="checkbox" id="fFinancia"> Aceita financiamento</label>
+          <label><input type="checkbox" id="fPermuta"> Aceita permuta</label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="broker-strip">
+      <div class="broker-box">
+        <div class="broker-left">
+          <img src="assets/stephanie-portrait.jpg" alt="Stephanie Piva">
+          <div>
+            <h1>Vitrine de Imóveis · Araçatuba</h1>
+            <p>Passe as fotos direto no card ou toque para ampliar</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feed" id="feed">
+      <div class="feed-meta">
+        <span id="vCount">6 imóveis</span>
+        <span>Paleta ativa: <strong id="spPalNome">Smoky & Bone</strong></span>
+      </div>
+      <div class="grid" id="vGrid"></div>
+    </section>
+
+    <section class="forms-sec" id="formularios">
+      <div class="forms-grid">
+        <article class="f-card">
+          <h2>Quero vender meu imóvel</h2>
+          <p>Cadastre rápido para avaliação e divulgação nos portais e anúncios.</p>
+          <form class="f-stack" id="vFormVender">
+            <div><label for="vvNome">Nome</label><input id="vvNome" required placeholder="Seu nome"></div>
+            <div><label for="vvWa">WhatsApp</label><input id="vvWa" required placeholder="(18) 99999-9999"></div>
+            <div><label for="vvInfo">Bairro, tipo e valor</label><textarea id="vvInfo" placeholder="Ex.: Casa no Morumbi, R$ 480 mil"></textarea></div>
+            <button type="submit" class="btn btn-wa">Enviar para divulgação</button>
+            <div class="ok-box" id="vOkVender">Recebido! A Stephanie entra em contato pelo WhatsApp.</div>
+          </form>
+        </article>
+        <article class="f-card">
+          <h2>Procuro um imóvel específico</h2>
+          <p>Conte o perfil desejado que aviso assim que entrar opção compatível.</p>
+          <form class="f-stack" id="vFormComprar">
+            <div><label for="vcNome">Nome</label><input id="vcNome" required placeholder="Seu nome"></div>
+            <div><label for="vcWa">WhatsApp</label><input id="vcWa" required placeholder="(18) 99999-9999"></div>
+            <div><label for="vcInfo">Perfil e faixa de valor</label><textarea id="vcInfo" placeholder="Ex.: Apê 3 dorms, aceita permuta, até R$ 650 mil"></textarea></div>
+            <button type="submit" class="btn btn-wa">Salvar minha busca</button>
+            <div class="ok-box" id="vOkComprar">Pronto! Sua busca está registrada para retorno.</div>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Stephanie Piva Imóveis</strong> · CRECI-SP 000000-F (a confirmar) · Araçatuba e região/SP<br>
+      Modelo 3B — App Vitrine com carrossel nos cards · Valores ilustrativos (exceto Ref. 105).
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Navegação">
+    <a href="#feed" class="bnav-item active"><span aria-hidden="true">⌂</span><span>Imóveis</span></a>
+    <button type="button" class="bnav-item" id="bnavFiltros"><span aria-hidden="true">☰</span><span>Filtros</span></button>
+    <a href="#formularios" class="bnav-item"><span aria-hidden="true">+</span><span>Anunciar</span></a>
+    <a href="#" class="bnav-item wa-item" id="bnavWa" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">●</span><span>WhatsApp</span></a>
+  </nav>
+
+  <div class="sheet" id="vSheet" role="dialog" aria-modal="true" aria-label="Detalhes do imóvel">
+    <div class="sheet-top">
+      <button type="button" class="sheet-back" id="vSheetClose">← Voltar</button>
+      <strong id="vSheetRef" style="font-size:13px;color:var(--petrol);">Ref.</strong>
+    </div>
+    <div class="sheet-body" id="vSheetBody"></div>
+    <div class="sheet-footer">
+      <button type="button" class="btn btn-sec" id="vSheetZoom">Ampliar fotos</button>
+      <a href="#" class="btn btn-wa" id="vSheetWa" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+    </div>
+  </div>
+
+  <dialog class="lightbox" id="vLightbox" aria-label="Fotos ampliadas">
+    <button type="button" class="lb-btn lb-close" id="vLbClose" aria-label="Fechar">&times;</button>
+    <img class="lb-img" id="vLbImg" src="" alt="">
+    <button type="button" class="lb-btn lb-prev" id="vLbPrev" aria-label="Anterior">‹</button>
+    <button type="button" class="lb-btn lb-next" id="vLbNext" aria-label="Próxima">›</button>
+    <p class="lb-cap" id="vLbCap"></p>
+  </dialog>
+
+  <script src="assets/imoveis-demo.js"></script>
+  <script src="assets/paletas-simulador.js"></script>
+  <script>
+    (function () {
+      window.STEPHANIE_INIT_PALETA("smoky-bone", "vLogo", 36);
+
+      var imoveis = window.STEPHANIE_IMOVEIS;
+      var track = window.STEPHANIE_TRACK;
+      var cardSlide = {};
+      var lbFotos = [];
+      var lbIdx = 0;
+      var imovelAtual = null;
+
+      var waGeral = track.buildWhatsAppUrl("Olá, Stephanie! Vim pelo site e quero informações sobre imóveis em Araçatuba.");
+      ["vTopWa", "bnavWa"].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.href = waGeral;
+        el.addEventListener("click", function () { track.registrarEvento("whatsapp_click", { local: id, modelo: "3B" }); });
+      });
+
+      function toggleDrawer(forceOpen) {
+        var dr = document.getElementById("vFilterDrawer");
+        var btn = document.getElementById("vFilterBtn");
+        var open = forceOpen !== undefined ? forceOpen : !dr.classList.contains("open");
+        dr.classList.toggle("open", open);
+        btn.classList.toggle("open", open);
+      }
+      document.getElementById("vFilterBtn").addEventListener("click", function () { toggleDrawer(); });
+      document.getElementById("bnavFiltros").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        toggleDrawer(true);
+      });
+
+      function openLb(fotos, idx) {
+        lbFotos = fotos || [];
+        lbIdx = idx || 0;
+        drawLb();
+        document.getElementById("vLightbox").showModal();
+      }
+      function drawLb() {
+        var f = lbFotos[lbIdx];
+        document.getElementById("vLbImg").src = f.src;
+        document.getElementById("vLbCap").textContent = (lbIdx + 1) + "/" + lbFotos.length + " — " + (f.legenda || "");
+        var multi = lbFotos.length > 1;
+        document.getElementById("vLbPrev").style.display = multi ? "grid" : "none";
+        document.getElementById("vLbNext").style.display = multi ? "grid" : "none";
+      }
+      document.getElementById("vLbClose").addEventListener("click", function () { document.getElementById("vLightbox").close(); });
+      document.getElementById("vLbPrev").addEventListener("click", function () { lbIdx = (lbIdx - 1 + lbFotos.length) % lbFotos.length; drawLb(); });
+      document.getElementById("vLbNext").addEventListener("click", function () { lbIdx = (lbIdx + 1) % lbFotos.length; drawLb(); });
+      document.getElementById("vLightbox").addEventListener("click", function (ev) { if (ev.target === this) this.close(); });
+
+      function filtrar() {
+        var q = document.getElementById("vBusca").value.trim().toLowerCase();
+        var tipo = document.getElementById("fTipo").value;
+        var pMax = Number(document.getElementById("fPreco").value || 0);
+        var dMin = Number(document.getElementById("fDorms").value || 0);
+        var fin = document.getElementById("fFinancia").checked;
+        var per = document.getElementById("fPermuta").checked;
+
+        return imoveis.filter(function (i) {
+          if (tipo && i.tipo !== tipo) return false;
+          if (pMax && i.preco > pMax) return false;
+          if (dMin && i.quartos < dMin) return false;
+          if (fin && !i.aceitaFinanciamento) return false;
+          if (per && !i.aceitaPermuta) return false;
+          if (q && (i.titulo + " " + i.bairro + " " + i.ref).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+      }
+
+      function render() {
+        var list = filtrar();
+        document.getElementById("vCount").textContent = list.length + (list.length === 1 ? " imóvel" : " imóveis");
+        var grid = document.getElementById("vGrid");
+        if (!list.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;text-align:center;"><p style="margin-bottom:10px;">Nenhum imóvel encontrado com esses filtros.</p><a class="btn btn-wa" href="#formularios">Me avise quando entrar</a></div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (i) {
+          var s = cardSlide[i.id] || 0;
+          var multi = i.fotos.length > 1;
+          var dots = multi ? i.fotos.map(function (_, k) { return '<span class="c-dot' + (k === s ? " active" : "") + '"></span>'; }).join("") : "";
+          return (
+            '<article class="card" data-card="' + i.id + '">' +
+              '<div class="carousel">' +
+                '<button type="button" class="carousel-zoom" data-zoom="' + i.id + '" aria-label="Ampliar fotos de ' + i.titulo + '">' +
+                  '<img src="' + i.fotos[s].src + '" alt="' + i.titulo + '" loading="lazy">' +
+                "</button>" +
+                '<span class="c-badge">Ref. ' + i.ref + "</span>" +
+                '<span class="c-counter">' + (s + 1) + "/" + i.fotos.length + "</span>" +
+                (multi ? '<button type="button" class="c-arrow c-prev" data-prev="' + i.id + '" aria-label="Foto anterior">‹</button><button type="button" class="c-arrow c-next" data-next="' + i.id + '" aria-label="Próxima foto">›</button>' : "") +
+                (dots ? '<div class="c-dots">' + dots + "</div>" : "") +
+              "</div>" +
+              '<div class="card-body">' +
+                '<div class="price-row"><span class="price">' + i.precoLabel + '</span><span class="padrao-tag">' + i.padrao + "</span></div>" +
+                '<h2 class="c-title">' + i.titulo + "</h2>" +
+                '<div class="c-loc">' + i.bairro + " — " + i.cidade + " · (" + i.precoNota + ")</div>" +
+                '<div class="c-specs">' +
+                  '<span>' + i.quartos + ' dorms</span><span>' + i.vagas + ' vagas</span><span>' + i.area + '</span>' +
+                  (i.aceitaPermuta ? "<span>Permuta</span>" : "") +
+                "</div>" +
+                '<div class="c-actions">' +
+                  '<button type="button" class="btn btn-sec" data-open="' + i.id + '">Ver detalhes</button>' +
+                  '<a class="btn btn-wa" href="' + track.buildWhatsAppUrl(i) + '" target="_blank" rel="noopener noreferrer" data-wa="' + i.ref + '">WhatsApp</a>' +
+                "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("vGrid").addEventListener("click", function (ev) {
+        var pv = ev.target.closest("[data-prev]");
+        if (pv) {
+          var idp = pv.getAttribute("data-prev");
+          var imp = imoveis.find(function (x) { return x.id === idp; });
+          cardSlide[idp] = ((cardSlide[idp] || 0) - 1 + imp.fotos.length) % imp.fotos.length;
+          render();
+          return;
+        }
+        var nx = ev.target.closest("[data-next]");
+        if (nx) {
+          var idn = nx.getAttribute("data-next");
+          var imn = imoveis.find(function (x) { return x.id === idn; });
+          cardSlide[idn] = ((cardSlide[idn] || 0) + 1) % imn.fotos.length;
+          render();
+          return;
+        }
+        var zm = ev.target.closest("[data-zoom]");
+        if (zm) {
+          var idz = zm.getAttribute("data-zoom");
+          var imz = imoveis.find(function (x) { return x.id === idz; });
+          if (imz) openLb(imz.fotos, cardSlide[idz] || 0);
+          return;
+        }
+        var op = ev.target.closest("[data-open]");
+        if (op) {
+          var imo = imoveis.find(function (x) { return x.id === op.getAttribute("data-open"); });
+          if (imo) openSheet(imo);
+          return;
+        }
+        var wa = ev.target.closest("[data-wa]");
+        if (wa) track.registrarEvento("whatsapp_click", { ref: wa.getAttribute("data-wa"), tela: "app3b_card" });
+      });
+
+      function openSheet(i) {
+        imovelAtual = i;
+        var cur = cardSlide[i.id] || 0;
+        track.registrarEvento("view_imovel", { ref: i.ref });
+        document.getElementById("vSheetRef").textContent = "Ref. " + i.ref + " · " + i.padrao;
+        document.getElementById("vSheetWa").href = track.buildWhatsAppUrl(i);
+        var body = document.getElementById("vSheetBody");
+        body.innerHTML =
+          '<button type="button" class="sheet-photo" id="vsPhoto" aria-label="Ampliar foto"><img id="vsImg" src="' + i.fotos[cur].src + '" alt=""></button>' +
+          '<div class="sheet-thumbs">' + i.fotos.map(function (f, k) {
+            return '<button type="button" class="sheet-thumb" data-k="' + k + '" aria-current="' + (k === cur) + '"><img src="' + f.src + '" alt=""></button>';
+          }).join("") + "</div>" +
+          '<div class="sheet-panel">' +
+            '<div class="price-row"><span class="price">' + i.precoLabel + '</span><span class="padrao-tag">' + i.padrao + "</span></div>" +
+            '<h2 style="font-size:21px;margin:4px 0 2px;">' + i.titulo + "</h2>" +
+            '<p style="font-size:13px;color:var(--muted);">' + i.bairro + " — " + i.cidade + " · (" + i.precoNota + ")</p>" +
+            '<div class="spec-grid-2x2">' +
+              '<div class="spec-cell"><strong>' + i.quartos + '</strong><span>Dormitórios</span></div>' +
+              '<div class="spec-cell"><strong>' + i.suites + '</strong><span>Suítes</span></div>' +
+              '<div class="spec-cell"><strong>' + i.vagas + '</strong><span>Vagas</span></div>' +
+              '<div class="spec-cell"><strong>' + i.area + '</strong><span>Área</span></div>' +
+            "</div>" +
+            '<p style="font-size:14px;">' + i.descricao + "</p>" +
+          "</div>" +
+          '<div class="sheet-panel">' +
+            '<h3 style="font-size:15px;color:var(--petrol);margin-bottom:8px;">Diferenciais</h3>' +
+            '<ul style="padding-left:18px;display:grid;gap:5px;font-size:14px;">' + i.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" +
+          "</div>";
+        document.getElementById("vSheet").classList.add("active");
+        document.getElementById("vSheet").scrollTop = 0;
+        document.getElementById("vsPhoto").addEventListener("click", function () { openLb(i.fotos, cur); });
+        body.querySelectorAll(".sheet-thumb").forEach(function (t) {
+          t.addEventListener("click", function () {
+            cur = Number(t.getAttribute("data-k"));
+            document.getElementById("vsImg").src = i.fotos[cur].src;
+            body.querySelectorAll(".sheet-thumb").forEach(function (x, j) { x.setAttribute("aria-current", String(j === cur)); });
+          });
+        });
+      }
+
+      document.getElementById("vSheetClose").addEventListener("click", function () { document.getElementById("vSheet").classList.remove("active"); });
+      document.getElementById("vSheetZoom").addEventListener("click", function () { if (imovelAtual) openLb(imovelAtual.fotos, cardSlide[imovelAtual.id] || 0); });
+      document.getElementById("vSheetWa").addEventListener("click", function () { if (imovelAtual) track.registrarEvento("whatsapp_click", { ref: imovelAtual.ref, tela: "app3b_sheet" }); });
+
+      ["vBusca", "fTipo", "fPreco", "fDorms", "fFinancia", "fPermuta"].forEach(function (id) {
+        var evName = id === "vBusca" ? "input" : "change";
+        document.getElementById(id).addEventListener(evName, render);
+      });
+      document.getElementById("fLimpar").addEventListener("click", function () {
+        document.getElementById("vBusca").value = "";
+        document.getElementById("fTipo").value = "";
+        document.getElementById("fPreco").value = "";
+        document.getElementById("fDorms").value = "0";
+        document.getElementById("fFinancia").checked = false;
+        document.getElementById("fPermuta").checked = false;
+        render();
+      });
+
+      document.getElementById("vFormVender").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        track.registrarEvento("lead_vender", { nome: document.getElementById("vvNome").value, modelo: "3B" });
+        document.getElementById("vOkVender").classList.add("show");
+        this.reset();
+      });
+      document.getElementById("vFormComprar").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        track.registrarEvento("lead_comprar", { nome: document.getElementById("vcNome").value, modelo: "3B" });
+        document.getElementById("vOkComprar").classList.add("show");
+        this.reset();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
