@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monte seu Site e seu CRM — Stephanie Piva Imóveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --ink: #14212B;
+      --muted: #586772;
+      --border: #D9E1E7;
+      --brand: #0D4C63;
+      --brand-dk: #093849;
+      --brand-soft: #E6F0F4;
+      --accent: #B38B59;
+      --wa: #0D8043;
+      --wa-h: #096635;
+      --radius: 16px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 112px;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+    /* Hero */
+    header {
+      background: linear-gradient(155deg, #0D1B2A 0%, #0D4C63 100%);
+      color: #F7F5F0;
+      padding: 28px 0 24px;
+    }
+    .hero-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-row strong { display: block; font-size: 16px; line-height: 1.15; }
+    .brand-row span { display: block; font-size: 12px; color: #C9DCE4; }
+    .desk-link {
+      font-size: 12px; font-weight: 600; color: #E4EFF4; text-decoration: none;
+      border: 1px solid rgba(255,255,255,.28); padding: 7px 12px; border-radius: 999px;
+      min-height: 36px; display: inline-flex; align-items: center;
+    }
+    header h1 { font-size: clamp(24px, 5.2vw, 36px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 8px; }
+    header p { font-size: 14.5px; color: #D8E7EE; max-width: 62ch; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .hero-pill {
+      font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px;
+      background: rgba(255,255,255,.13); color: #F7F5F0;
+    }
+
+    /* Sticky nav */
+    .sticky-nav {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0 8px;
+      box-shadow: 0 2px 10px rgba(13,27,42,.05);
+    }
+    .prog-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; gap: 8px;
+    }
+    .prog-track { height: 6px; background: #E3E9ED; border-radius: 999px; overflow: hidden; margin-bottom: 8px; }
+    .prog-fill { height: 100%; width: 0%; background: var(--wa); transition: width .25s ease; }
+    .step-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .step-links::-webkit-scrollbar { display: none; }
+    .step-link {
+      flex: 0 0 auto; font-size: 12px; font-weight: 700; text-decoration: none;
+      padding: 6px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand);
+      min-height: 34px; display: inline-flex; align-items: center;
+    }
+
+    /* Main sections */
+    main { padding: 20px 0; display: grid; gap: 22px; }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(13,27,42,.04);
+    }
+    .sec-head { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #EAEFF3; }
+    .sec-num { font-size: 12px; font-weight: 800; color: var(--brand); margin-bottom: 2px; }
+    .sec-head h2 { font-size: clamp(20px, 4vw, 26px); line-height: 1.2; color: var(--ink); letter-spacing: -0.015em; }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* Option visual cards (Step 1) */
+    .style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .style-card {
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      background: #FAFBFD; display: flex; flex-direction: column;
+    }
+    .style-thumb { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #0D1B2A; }
+    .style-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .style-badge {
+      position: absolute; left: 8px; top: 8px;
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: rgba(255,255,255,.94); color: #0D1B2A;
+    }
+    .sw-bar { display: flex; height: 8px; }
+    .sw-bar span { flex: 1; }
+    .style-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .style-body h3 { font-size: 16px; color: var(--ink); line-height: 1.25; }
+    .style-body p { font-size: 12.5px; color: var(--muted); flex: 1; }
+    .btn-try {
+      min-height: 42px; border-radius: 10px; border: 1.5px solid var(--brand);
+      background: var(--surface); color: var(--brand); text-decoration: none;
+      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-try:hover { background: var(--brand-soft); }
+    .manual-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      background: #F7F4EE; border: 1px solid #E2D9C8; border-radius: 14px; padding: 12px 14px;
+      margin-bottom: 18px; font-size: 13px;
+    }
+
+    /* Native Checkbox & Radio Pills */
+    .group { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid #EDF1F4; }
+    .group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .g-title { display: block; font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .g-why { display: block; font-size: 12.5px; font-style: italic; color: var(--muted); margin-bottom: 10px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .opt {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 44px; padding: 8px 13px;
+      border-radius: 12px; border: 1.5px solid #CFD9E0;
+      background: #FFFFFF; color: var(--ink);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .14s, border-color .14s, color .14s;
+    }
+    .opt input[type="checkbox"], .opt input[type="radio"] {
+      width: 18px; height: 18px; accent-color: var(--brand);
+      flex-shrink: 0; cursor: pointer;
+    }
+    .opt:has(input:checked) {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-dk);
+    }
+    .opt.unsure { border-style: dashed; color: var(--muted); font-weight: 500; }
+    .opt.unsure:has(input:checked) {
+      background: #EDF2F6; border-color: #475569; border-style: solid; color: #1E293B;
+    }
+    .opt.block-opt { width: 100%; justify-content: flex-start; }
+
+    /* Palette dots inside radio options */
+    .pal-dots { display: inline-flex; gap: 3px; align-items: center; flex-shrink: 0; }
+    .pal-dots i { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+
+    /* Inputs */
+    input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border-radius: 11px; border: 1px solid #C8D3DC;
+      background: #FCFDFE; color: var(--ink);
+      font: 400 14px/1.4 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(13,76,99,.14);
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .fields-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-lbl { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+    .ref-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 10px; border: 1px solid var(--border); border-radius: 12px;
+      background: #F8FAFC; margin-bottom: 8px;
+    }
+
+    /* Live simulators */
+    .sim-box {
+      background: #F0F4F7;
+      border: 1px solid #CBD6DE;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .sim-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sim-head strong { font-size: 13.5px; color: var(--brand-dk); }
+    .sim-tag {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: #FFFFFF; color: #526370; border: 1px solid #CBD6DE;
+    }
+    .sim-filters {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      padding: 10px; background: #FFFFFF; border-radius: 12px; border: 1px solid #DCE4E9;
+    }
+    .sim-btn {
+      min-height: 36px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid #CFD9E0; background: #F8FAFC; color: var(--ink);
+      font: 600 12px 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+    }
+    .sim-btn.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+    .sim-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .mini-prop {
+      background: #FFFFFF; border: 1px solid #DCE4E9; border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .mini-prop img { width: 100%; height: 110px; object-fit: cover; }
+    .mini-prop-body { padding: 10px; font-size: 12px; }
+    .mini-prop-body strong { display: block; font-size: 13px; color: var(--ink); }
+    .mini-prop-price { font-weight: 800; color: var(--brand); font-size: 14px; }
+    .mini-prop-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .mini-prop-tags span {
+      font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+      background: #EDF3F6; color: #314654;
+    }
+
+    /* Ficha Pública x Privada */
+    .ficha-split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ficha-box {
+      border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #FAFBFD;
+    }
+    .ficha-box.priv { background: #FFFBF5; border-color: #E5D4B8; }
+    .ficha-box h4 { font-size: 14px; margin-bottom: 4px; color: var(--ink); }
+    .ficha-example {
+      font-size: 12px; color: var(--muted); background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; margin-bottom: 10px;
+    }
+    .ficha-list { display: grid; gap: 7px; }
+    .ficha-list .opt { width: 100%; min-height: 40px; padding: 6px 10px; font-size: 12.5px; }
+
+    /* Mini CRM */
+    .crm-list { display: grid; gap: 10px; }
+    .crm-card {
+      background: #FFFFFF; border: 1px solid #DCE4E9; border-radius: 13px; padding: 12px;
+      display: grid; gap: 6px;
+    }
+    .crm-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+    .crm-top strong { font-size: 14px; color: var(--ink); }
+    .crm-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .crm-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: #EDF2F6; color: #243846;
+    }
+    .crm-badge.stage { background: #E3F0F5; color: #0D4C63; }
+    .crm-badge.hot { background: #FEECE8; color: #A63A22; }
+    .crm-badge.warm { background: #FEF6E4; color: #8A5A0A; }
+    .crm-badge.match { background: #E8F6EE; color: #0D6636; }
+    .crm-info { font-size: 12.5px; color: var(--muted); }
+
+    /* Summary fallback */
+    .summary-box {
+      display: none; margin-top: 14px; padding: 12px;
+      background: #F6F8FA; border: 1px solid var(--border); border-radius: 12px;
+    }
+    .summary-box.open { display: block; }
+    .summary-box textarea { min-height: 220px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Fixed Bottom Action Bar */
+    .action-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+      background: rgba(255,255,255,.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 24px rgba(13,27,42,.1);
+    }
+    .action-inner {
+      max-width: 960px; margin: 0 auto;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .action-count {
+      display: none; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap;
+    }
+    .btn-wa-main {
+      flex: 1; min-height: 48px; padding: 0 16px; border-radius: 12px;
+      background: var(--wa); color: #FFFFFF; border: 0;
+      font: 700 14px 'Plus Jakarta Sans', sans-serif;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-wa-main:hover { background: var(--wa-h); }
+    .btn-sec {
+      min-height: 48px; padding: 0 14px; border-radius: 12px;
+      background: #FFFFFF; color: var(--ink); border: 1.5px solid #C8D3DC;
+      font: 700 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer; white-space: nowrap;
+    }
+    .btn-reset {
+      min-height: 48px; padding: 0 10px; border: 0; background: transparent;
+      color: var(--muted); font: 600 12.5px 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+    }
+
+    #toast {
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%) translateY(14px);
+      background: #10202C; color: #FFFFFF; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity .2s, transform .2s; z-index: 120; max-width: 92vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 720px) {
+      .action-count { display: inline-block; }
+      .sim-cards { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .style-grid, .ficha-split, .fields-2, .ref-row { grid-template-columns: 1fr; }
+      .section-card { padding: 16px; }
+      .btn-sec .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="brand-row">
+          <span id="spLogo"></span>
+          <div>
+            <strong>Stephanie Piva Imóveis</strong>
+            <span>Araçatuba e região · CRECI PF (a confirmar)</span>
+          </div>
+        </div>
+        <a href="comparador.html" class="desk-link">Comparar lado a lado (PC)</a>
+      </div>
+      <h1>Monte seu site e seu CRM</h1>
+      <p>Veja exemplos fictícios reais na tela, teste os 3 estilos de site e marque com ✓ o que faz sentido para o seu dia a dia. Tudo fica salvo sozinho. No final, é só tocar no botão verde para enviar suas escolhas no WhatsApp.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">100% interativo no celular</span>
+        <span class="hero-pill">Exemplos fictícios para testar</span>
+        <span class="hero-pill">~5 minutos para responder</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-nav">
+    <div class="wrap">
+      <div class="prog-row">
+        <span id="saveStatus">Salvo automaticamente neste aparelho</span>
+        <span id="progressText">0% concluído</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progressFill"></div></div>
+      <nav class="step-links" aria-label="Etapas">
+        <a class="step-link" href="#passo-1">1. Estilo do site</a>
+        <a class="step-link" href="#passo-2">2. Imóveis e filtros</a>
+        <a class="step-link" href="#passo-3">3. CRM de clientes</a>
+        <a class="step-link" href="#passo-4">4. Cores e dados</a>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- PASSO 1: ESTILO DO SITE -->
+    <section class="section-card" id="passo-1">
+      <div class="sec-head">
+        <div class="sec-num">Passo 1 de 4</div>
+        <h2>Teste e escolha o estilo do seu site</h2>
+        <p>Abra cada modelo abaixo para ver como as fotos ampliam, como funciona o WhatsApp direto e qual navegação você prefere.</p>
+      </div>
+
+      <div class="style-grid">
+        <article class="style-card">
+          <div class="style-thumb">
+            <img src="assets/hero-bg.jpg" alt="Prévia Opção 1 Base QCON">
+            <span class="style-badge">Opção 1</span>
+          </div>
+          <div class="sw-bar">
+            <span style="background:#0D1B2A"></span>
+            <span style="background:#F5F0E8"></span>
+            <span style="background:#A07040"></span>
+            <span style="background:#0D8043"></span>
+          </div>
+          <div class="style-body">
+            <h3>Base QCON Funcional</h3>
+            <p>Visual firme e direto: pastilhas de tipo no topo, cards claros e página completa do imóvel.</p>
+            <a class="btn-try" href="opcao-1-base-qcon.html">Testar site — Opção 1</a>
+          </div>
+        </article>
+
+        <article class="style-card">
+          <div class="style-thumb">
+            <img src="assets/imovel-umuarama.jpg" alt="Prévia Opção 2 Premium Editorial">
+            <span class="style-badge">Opção 2</span>
+          </div>
+          <div class="sw-bar">
+            <span style="background:#18342E"></span>
+            <span style="background:#F7F4EE"></span>
+            <span style="background:#B38B59"></span>
+            <span style="background:#0F7A43"></span>
+          </div>
+          <div class="style-body">
+            <h3>Premium Editorial</h3>
+            <p>Mais elegante e acolhedor, com sua foto logo no topo, destaque para condomínios e abas de formulário.</p>
+            <a class="btn-try" href="opcao-2-premium-editorial.html">Testar site — Opção 2</a>
+          </div>
+        </article>
+
+        <article class="style-card">
+          <div class="style-thumb">
+            <img src="assets/santorini-sala.jpg" alt="Prévia Opção 3 App Mobile">
+            <span class="style-badge">Opção 3</span>
+          </div>
+          <div class="sw-bar">
+            <span style="background:#FFFFFF"></span>
+            <span style="background:#0D4C63"></span>
+            <span style="background:#C2664B"></span>
+            <span style="background:#16A34A"></span>
+          </div>
+          <div class="style-body">
+            <h3>Moderna estilo App</h3>
+            <p>Pensada para o polegar no celular: busca rápida, chips roláveis e barra fixa inferior com WhatsApp.</p>
+            <a class="btn-try" href="opcao-3-app-mobile.html">Testar site — Opção 3</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="manual-banner">
+        <span><strong>Quer ver logo, cores e textos prontos?</strong> Confira o Manual de Marca visual com as 3 paletas.</span>
+        <a href="manual-de-marca.html" class="btn-try" style="padding:0 14px;min-height:38px;">Ver Manual de Marca</a>
+      </div>
+
+      <div class="group" data-group="opcao_site" data-label="Estilo de site preferido">
+        <span class="g-title">Qual estilo de site mais combinou com o que você imagina?</span>
+        <span class="g-why">Pode escolher um ou dizer se quer misturar detalhes de dois.</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="opcao_site" value="Opção 1 — Base QCON Funcional"><span>Opção 1 — Base QCON</span></label>
+          <label class="opt"><input type="radio" name="opcao_site" value="Opção 2 — Premium Editorial"><span>Opção 2 — Premium Editorial</span></label>
+          <label class="opt"><input type="radio" name="opcao_site" value="Opção 3 — Moderna estilo App"><span>Opção 3 — App Mobile</span></label>
+          <label class="opt"><input type="radio" name="opcao_site" value="Quero misturar duas opções"><span>Quero misturar duas</span></label>
+          <label class="opt unsure"><input type="radio" name="opcao_site" value="Ainda vou testar os links"><span>Ainda vou testar</span></label>
+        </div>
+        <input type="text" data-extra="opcao_site" placeholder="O que mais gostou ou gostaria de misturar? (ex.: barra inferior da 3 + cores da 2)">
+      </div>
+    </section>
+
+    <!-- PASSO 2: IMÓVEIS E FILTROS (COM SIMULADOR AO VIVO) -->
+    <section class="section-card" id="passo-2">
+      <div class="sec-head">
+        <div class="sec-num">Passo 2 de 4</div>
+        <h2>Filtros e Ficha de Imóveis</h2>
+        <p>Marque abaixo quais filtros você quer no site. A prévia com 4 imóveis fictícios muda na hora para mostrar como fica.</p>
+      </div>
+
+      <!-- Prévia ao vivo -->
+      <div class="sim-box">
+        <div class="sim-head">
+          <strong>Prévia ao vivo: como o cliente vai filtrar no celular</strong>
+          <span class="sim-tag">Exemplos fictícios ilustrativos</span>
+        </div>
+        <div class="sim-filters" id="simPropFilters"></div>
+        <div class="sim-cards" id="simPropCards"></div>
+      </div>
+
+      <div class="group" data-group="tipos_imovel" data-label="Tipos de imóvel">
+        <span class="g-title">2.1 Quais tipos de imóvel entram no seu site?</span>
+        <span class="g-why">Só aparecem no filtro os tipos que você deixar marcados.</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Casa de bairro" checked><span>Casa de bairro</span></label>
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Casa em condomínio" checked><span>Casa em condomínio</span></label>
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Apartamento" checked><span>Apartamento</span></label>
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Sobrado"><span>Sobrado</span></label>
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Terreno em condomínio"><span>Terreno em condomínio</span></label>
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Terreno de bairro"><span>Terreno de bairro</span></label>
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Comercial / sala / galpão"><span>Comercial</span></label>
+          <label class="opt"><input type="checkbox" name="tipos_imovel" value="Chácara / sítio"><span>Chácara / sítio</span></label>
+        </div>
+        <input type="text" data-extra="tipos_imovel" placeholder="+ Adicionar outro tipo...">
+      </div>
+
+      <div class="group" data-group="faixas_preco" data-label="Faixas de preço">
+        <span class="g-title">2.2 Quais faixas de preço ajudam mais a filtrar?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="faixas_preco" value="Até R$ 250 mil"><span>Até R$ 250 mil</span></label>
+          <label class="opt"><input type="checkbox" name="faixas_preco" value="R$ 250 mil a R$ 400 mil" checked><span>R$ 250k – 400k</span></label>
+          <label class="opt"><input type="checkbox" name="faixas_preco" value="R$ 400 mil a R$ 600 mil" checked><span>R$ 400k – 600k</span></label>
+          <label class="opt"><input type="checkbox" name="faixas_preco" value="R$ 600 mil a R$ 900 mil" checked><span>R$ 600k – 900k</span></label>
+          <label class="opt"><input type="checkbox" name="faixas_preco" value="R$ 900 mil a R$ 1,5 mi" checked><span>R$ 900k – 1,5 mi</span></label>
+          <label class="opt"><input type="checkbox" name="faixas_preco" value="Acima de R$ 1,5 mi"><span>Acima de R$ 1,5 mi</span></label>
+        </div>
+        <input type="text" data-extra="faixas_preco" placeholder="+ Outra faixa personalizada...">
+      </div>
+
+      <div class="group" data-group="bairros" data-label="Bairros e cidades prioritárias">
+        <span class="g-title">2.3 Quais bairros ou regiões aparecem primeiro?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="bairros" value="Jardim Nova Yorque" checked><span>Jd. Nova Yorque</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Jardim Umuarama" checked><span>Jd. Umuarama</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Vila Santo Antônio" checked><span>Vila Santo Antônio</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Morumbi" checked><span>Morumbi</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Jardim Brasília" checked><span>Jd. Brasília</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Centro"><span>Centro</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Higienópolis"><span>Higienópolis</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Aviação"><span>Aviação</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Santana"><span>Santana</span></label>
+          <label class="opt"><input type="checkbox" name="bairros" value="Ipanema"><span>Ipanema</span></label>
+        </div>
+        <input type="text" data-extra="bairros" placeholder="+ Outros bairros, condomínios ou cidades (ex.: Birigui)...">
+      </div>
+
+      <div class="group" data-group="diferenciais" data-label="Diferenciais filtráveis">
+        <span class="g-title">2.4 Quais diferenciais seus clientes mais pedem?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Suíte" checked><span>Suíte</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Piscina" checked><span>Piscina</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Área gourmet" checked><span>Área gourmet</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Armários planejados" checked><span>Planejados</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Condomínio fechado" checked><span>Condomínio fechado</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Aceita financiamento" checked><span>Aceita financiamento</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Aceita permuta" checked><span>Aceita permuta</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Elevador"><span>Elevador</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Sacada / varanda"><span>Sacada / varanda</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Quintal amplo"><span>Quintal amplo</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Energia solar"><span>Energia solar</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Aceita pet"><span>Aceita pet</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Vagas cobertas"><span>Vagas cobertas</span></label>
+          <label class="opt"><input type="checkbox" name="diferenciais" value="Portaria 24h"><span>Portaria 24h</span></label>
+        </div>
+        <input type="text" data-extra="diferenciais" placeholder="+ Adicionar outro diferencial...">
+      </div>
+
+      <!-- Exemplo de Ficha Pública x Privada -->
+      <div class="group">
+        <span class="g-title">2.5 Exemplo de ficha do imóvel: o que aparece no site e o que fica só no seu /admin</span>
+        <span class="g-why">Marque os campos que você quer preencher ao cadastrar cada imóvel.</span>
+        <div class="ficha-split">
+          <div class="ficha-box" data-group="ficha_publica" data-label="Campos públicos da ficha">
+            <h4>Aparece no site para o cliente</h4>
+            <div class="ficha-example"><strong>Exemplo fictício:</strong> Casa no Morumbi · R$ 480.000 · 3 dorms (1 suíte) · 2 vagas · 165 m²</div>
+            <div class="ficha-list">
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Valor de venda" checked><span>Valor de venda</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Condomínio e IPTU" checked><span>Condomínio e IPTU</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Metragem construída" checked><span>Metragem construída</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Metragem do terreno" checked><span>Metragem do terreno</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Quartos, suítes e vagas" checked><span>Quartos, suítes e vagas</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Posição solar / andar"><span>Posição solar / andar</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Idade do imóvel"><span>Idade do imóvel</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Situação da documentação"><span>Situação da documentação</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_publica" value="Vídeo / tour"><span>Vídeo / tour</span></label>
+            </div>
+            <input type="text" data-extra="ficha_publica" style="margin-top:8px;" placeholder="+ Outro campo público...">
+          </div>
+
+          <div class="ficha-box priv" data-group="ficha_privada" data-label="Campos privados no /admin">
+            <h4>Só você vê no painel /admin (privado)</h4>
+            <div class="ficha-example"><strong>Exemplo fictício:</strong> Prop.: Ana (fictício) · Chave no local · Comissão 6% · Mín. R$ 460 mil</div>
+            <div class="ficha-list">
+              <label class="opt"><input type="checkbox" name="ficha_privada" value="Nome e telefone do proprietário" checked><span>Nome e telefone do proprietário</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_privada" value="Comissão combinada (%)" checked><span>Comissão combinada (%)</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_privada" value="Endereço completo e unidade" checked><span>Endereço completo e unidade</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_privada" value="Onde está a chave / regra de visita" checked><span>Onde está a chave / regra de visita</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_privada" value="Valor mínimo aceito"><span>Valor mínimo aceito</span></label>
+              <label class="opt"><input type="checkbox" name="ficha_privada" value="Status da matrícula"><span>Status da matrícula</span></label>
+            </div>
+            <input type="text" data-extra="ficha_privada" style="margin-top:8px;" placeholder="+ Outro controle interno...">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSO 3: MINI-CRM INTERATIVO -->
+    <section class="section-card" id="passo-3">
+      <div class="sec-head">
+        <div class="sec-num">Passo 3 de 4</div>
+        <h2>Seu CRM de Clientes (com exemplo fictício)</h2>
+        <p>Brinque com os filtros deste mini-CRM para sentir como vai acompanhar seus leads de OLX, Marketplace, anúncios e indicações.</p>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-head">
+          <strong>Prévia ao vivo do seu painel de clientes</strong>
+          <span class="sim-tag">3 clientes fictícios para demonstração</span>
+        </div>
+        <div class="sim-filters" id="simCrmFilters">
+          <button type="button" class="sim-btn active" data-crm="todos">Todos (3)</button>
+          <button type="button" class="sim-btn" data-crm="Novo">Novo</button>
+          <button type="button" class="sim-btn" data-crm="Em contato">Em contato</button>
+          <button type="button" class="sim-btn" data-crm="Visita">Visita</button>
+          <button type="button" class="sim-btn" data-crm="Quente">Quente</button>
+          <button type="button" class="sim-btn" data-crm="OLX">OLX</button>
+          <button type="button" class="sim-btn" data-crm="Meta Ads">Meta Ads</button>
+        </div>
+        <div class="crm-list" id="simCrmList"></div>
+      </div>
+
+      <div class="group" data-group="perfil_cliente" data-label="Perfis de cliente">
+        <span class="g-title">3.1 Quais perfis de cliente você atende?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="perfil_cliente" value="1º imóvel" checked><span>1º imóvel</span></label>
+          <label class="opt"><input type="checkbox" name="perfil_cliente" value="Upgrade família" checked><span>Upgrade família</span></label>
+          <label class="opt"><input type="checkbox" name="perfil_cliente" value="Investidor" checked><span>Investidor</span></label>
+          <label class="opt"><input type="checkbox" name="perfil_cliente" value="Busca permuta" checked><span>Busca permuta</span></label>
+          <label class="opt"><input type="checkbox" name="perfil_cliente" value="Proprietário querendo vender" checked><span>Proprietário vendendo</span></label>
+          <label class="opt"><input type="checkbox" name="perfil_cliente" value="Locação (futuro)"><span>Locação (futuro)</span></label>
+        </div>
+        <input type="text" data-extra="perfil_cliente" placeholder="+ Outro perfil de cliente...">
+      </div>
+
+      <div class="group" data-group="forma_pagamento" data-label="Formas de pagamento">
+        <span class="g-title">3.2 Formas de pagamento para filtrar nos clientes</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="forma_pagamento" value="À vista" checked><span>À vista</span></label>
+          <label class="opt"><input type="checkbox" name="forma_pagamento" value="Financiamento bancário" checked><span>Financiamento</span></label>
+          <label class="opt"><input type="checkbox" name="forma_pagamento" value="FGTS" checked><span>FGTS</span></label>
+          <label class="opt"><input type="checkbox" name="forma_pagamento" value="Consórcio / carta contemplada" checked><span>Consórcio</span></label>
+          <label class="opt"><input type="checkbox" name="forma_pagamento" value="Permuta (imóvel / carro)" checked><span>Permuta</span></label>
+          <label class="opt"><input type="checkbox" name="forma_pagamento" value="Parcelamento direto"><span>Parcelamento direto</span></label>
+        </div>
+        <input type="text" data-extra="forma_pagamento" placeholder="+ Outra forma de pagamento...">
+      </div>
+
+      <div class="group" data-group="urgencia" data-label="Urgência / temperatura">
+        <span class="g-title">3.3 Como classificar a urgência de cada cliente?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="urgencia" value="Quente (até 30 dias)" checked><span>Quente (até 30 dias)</span></label>
+          <label class="opt"><input type="checkbox" name="urgencia" value="Morno (1 a 3 meses)" checked><span>Morno (1 a 3 meses)</span></label>
+          <label class="opt"><input type="checkbox" name="urgencia" value="Frio (+3 meses)" checked><span>Frio (+3 meses)</span></label>
+          <label class="opt"><input type="checkbox" name="urgencia" value="Aguardando vender imóvel"><span>Aguardando vender imóvel</span></label>
+          <label class="opt"><input type="checkbox" name="urgencia" value="Aguardando aprovação de crédito"><span>Aguardando crédito</span></label>
+        </div>
+        <input type="text" data-extra="urgencia" placeholder="+ Outra etiqueta...">
+      </div>
+
+      <div class="group" data-group="origens_lead" data-label="Origens dos contatos">
+        <span class="g-title">3.4 De onde costumam vir seus contatos?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="origens_lead" value="OLX" checked><span>OLX</span></label>
+          <label class="opt"><input type="checkbox" name="origens_lead" value="Facebook Marketplace" checked><span>Facebook Marketplace</span></label>
+          <label class="opt"><input type="checkbox" name="origens_lead" value="ImóveisWeb" checked><span>ImóveisWeb</span></label>
+          <label class="opt"><input type="checkbox" name="origens_lead" value="Meta Ads" checked><span>Meta Ads (IG / FB)</span></label>
+          <label class="opt"><input type="checkbox" name="origens_lead" value="Google Ads" checked><span>Google Ads</span></label>
+          <label class="opt"><input type="checkbox" name="origens_lead" value="WhatsApp direto / bio" checked><span>WhatsApp direto</span></label>
+          <label class="opt"><input type="checkbox" name="origens_lead" value="Indicação" checked><span>Indicação</span></label>
+          <label class="opt"><input type="checkbox" name="origens_lead" value="Placa / rua"><span>Placa / rua</span></label>
+        </div>
+        <input type="text" data-extra="origens_lead" placeholder="+ Outro portal ou canal...">
+      </div>
+
+      <div class="group" data-group="etapas_funil" data-label="Etapas do funil">
+        <span class="g-title">3.5 Essas 5 etapas do funil funcionam para você?</span>
+        <span class="g-why">Sugestão: Novo → Em contato → Visita → Proposta → Fechado / Perdido</span>
+        <div class="opts">
+          <label class="opt block-opt"><input type="radio" name="etapas_funil" value="Sim, ótimo assim (5 etapas)" checked><span>Sim, ótimo assim (Novo → Em contato → Visita → Proposta → Fechado/Perdido)</span></label>
+          <label class="opt block-opt"><input type="radio" name="etapas_funil" value="Incluir Aguardando retorno"><span>Quero incluir a etapa "Aguardando retorno"</span></label>
+          <label class="opt block-opt"><input type="radio" name="etapas_funil" value="Incluir Análise de crédito / contrato"><span>Quero incluir "Análise de crédito / contrato"</span></label>
+          <label class="opt block-opt unsure"><input type="radio" name="etapas_funil" value="Prefiro ajustar os nomes"><span>Prefiro outros nomes (escrevo abaixo)</span></label>
+        </div>
+        <input type="text" data-extra="etapas_funil" placeholder="Se quiser mudar ou adicionar etapas, escreva aqui...">
+      </div>
+
+      <div class="group" data-group="filtros_clientes_top" data-label="Filtros favoritos no CRM">
+        <span class="g-title">3.6 Quais filtros você mais quer na tela de busca de clientes?</span>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Faixa de preço" checked><span>Faixa de preço</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Bairro desejado" checked><span>Bairro desejado</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Tipo de imóvel" checked><span>Tipo de imóvel</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Forma de pagamento" checked><span>Forma de pagamento</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Origem" checked><span>Origem (OLX, Ads...)</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Data próximo retorno" checked><span>Próximo retorno</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Etapa do funil"><span>Etapa do funil</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Dormitórios mínimos"><span>Dormitórios</span></label>
+          <label class="opt"><input type="checkbox" name="filtros_clientes_top" value="Nome / WhatsApp"><span>Nome / WhatsApp</span></label>
+        </div>
+        <input type="text" data-extra="filtros_clientes_top" placeholder="+ Outro filtro útil...">
+      </div>
+    </section>
+
+    <!-- PASSO 4: CORES, REFERÊNCIAS E DADOS OFICIAIS -->
+    <section class="section-card" id="passo-4">
+      <div class="sec-head">
+        <div class="sec-num">Passo 4 de 4</div>
+        <h2>Cores, Referências e Dados Oficiais</h2>
+        <p>Últimos detalhes para fecharmos o visual definitivo e colocar o site no ar com o seu CRECI PF.</p>
+      </div>
+
+      <div class="group" data-group="paleta" data-label="Paleta de cores">
+        <span class="g-title">4.1 Qual paleta de cores mais combina com você?</span>
+        <div class="opts">
+          <label class="opt block-opt">
+            <input type="radio" name="paleta" value="Azul-marinho + areia + bronze (Opção 1)">
+            <span class="pal-dots"><i style="background:#0D1B2A"></i><i style="background:#F5F0E8"></i><i style="background:#A07040"></i></span>
+            <span>Azul-marinho + areia + bronze (Opção 1)</span>
+          </label>
+          <label class="opt block-opt">
+            <input type="radio" name="paleta" value="Verde-oliva + linho + dourado fosco (Opção 2)">
+            <span class="pal-dots"><i style="background:#18342E"></i><i style="background:#F7F4EE"></i><i style="background:#B38B59"></i></span>
+            <span>Verde-oliva + linho + dourado fosco (Opção 2)</span>
+          </label>
+          <label class="opt block-opt">
+            <input type="radio" name="paleta" value="Branco + azul-petróleo + terracota (Opção 3)">
+            <span class="pal-dots"><i style="background:#FFFFFF"></i><i style="background:#0D4C63"></i><i style="background:#C2664B"></i></span>
+            <span>Branco + azul-petróleo + terracota (Opção 3)</span>
+          </label>
+          <label class="opt block-opt unsure">
+            <input type="radio" name="paleta" value="Outra cor / definir depois">
+            <span>Tenho outra cor em mente (escrevo abaixo)</span>
+          </label>
+        </div>
+        <input type="text" data-extra="paleta" placeholder="Cores que você ama ou não quer de jeito nenhum...">
+      </div>
+
+      <div class="group" data-group="tom_voz" data-label="Tom de voz">
+        <span class="g-title">4.2 Como quer que os textos do site soem?</span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="tom_voz" value="Próximo, consultivo e direto" checked><span>Próximo, consultivo e direto</span></label>
+          <label class="opt"><input type="radio" name="tom_voz" value="Mais sofisticado e exclusivo"><span>Mais sofisticado</span></label>
+          <label class="opt"><input type="radio" name="tom_voz" value="Mais objetivo e rápido"><span>Mais objetivo e rápido</span></label>
+          <label class="opt"><input type="radio" name="tom_voz" value="Mais leve e acolhedor"><span>Mais leve e acolhedor</span></label>
+        </div>
+        <input type="text" data-extra="tom_voz" placeholder="Alguma frase que você gosta de usar com clientes?">
+      </div>
+
+      <div class="group">
+        <span class="g-title">4.3 Sites de referência que você está pesquisando</span>
+        <span class="g-why">Cole o link e conte rapidinho o que chamou atenção em cada um.</span>
+        <div class="ref-row">
+          <input type="text" data-field="ref1_url" placeholder="Link do site 1">
+          <input type="text" data-field="ref1_note" placeholder="O que gostou nele?">
+        </div>
+        <div class="ref-row">
+          <input type="text" data-field="ref2_url" placeholder="Link do site 2">
+          <input type="text" data-field="ref2_note" placeholder="O que gostou nele?">
+        </div>
+        <div class="ref-row">
+          <input type="text" data-field="ref3_url" placeholder="Link do site 3">
+          <input type="text" data-field="ref3_note" placeholder="O que gostou nele?">
+        </div>
+      </div>
+
+      <div class="group">
+        <label class="field-lbl" for="fBio">4.4 Sobre você (2 ou 3 linhas para o site)</label>
+        <textarea id="fBio" data-field="mini_bio" placeholder="Conte sua experiência e seu jeito de atender em Araçatuba..."></textarea>
+      </div>
+
+      <div class="group">
+        <span class="g-title">4.5 Dados oficiais para colocar o site no ar</span>
+        <span class="g-why">O que ainda não estiver definido, pode deixar em branco ou escrever "a confirmar".</span>
+        <div class="fields-2">
+          <div>
+            <label class="field-lbl" for="fNome">Nome comercial exato</label>
+            <input id="fNome" type="text" data-field="nome_comercial" value="Stephanie Piva Imóveis">
+          </div>
+          <div>
+            <label class="field-lbl" for="fCreci">CRECI PF</label>
+            <input id="fCreci" type="text" data-field="creci" placeholder="Ex.: CRECI-SP 123456-F">
+          </div>
+          <div>
+            <label class="field-lbl" for="fWa">WhatsApp Business (com DDD)</label>
+            <input id="fWa" type="tel" data-field="whatsapp" placeholder="(18) 99999-9999">
+          </div>
+          <div>
+            <label class="field-lbl" for="fIg">Instagram profissional</label>
+            <input id="fIg" type="text" data-field="instagram" placeholder="@stephaniepivaimoveis">
+          </div>
+          <div>
+            <label class="field-lbl" for="fEmail">E-mail profissional</label>
+            <input id="fEmail" type="email" data-field="email" placeholder="contato@stephaniepivaimoveis.com.br">
+          </div>
+          <div>
+            <label class="field-lbl" for="fDom">Domínio .com.br desejado</label>
+            <input id="fDom" type="text" data-field="dominio" placeholder="stephaniepivaimoveis.com.br">
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <label class="field-lbl" for="fHor">Horário de atendimento</label>
+          <input id="fHor" type="text" data-field="horario" placeholder="Ex.: Segunda a sábado, das 8h às 19h">
+        </div>
+      </div>
+
+      <div class="group">
+        <label class="field-lbl" for="fExtra">Algo mais que você gostaria de pedir ou sugerir?</label>
+        <textarea id="fExtra" data-field="algo_mais" placeholder="Ideias, dúvidas ou qualquer detalhe sobre sua rotina..."></textarea>
+
+        <div class="summary-box" id="summaryBox">
+          <span class="field-lbl">Resumo gerado (você também pode selecionar e copiar aqui):</span>
+          <textarea id="summaryOut" readonly></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="action-bar">
+    <div class="action-inner">
+      <span class="action-count" id="actionCount">0%</span>
+      <a class="btn-wa-main" id="btnSendWa" href="https://wa.me/" target="_blank" rel="noopener">
+        Enviar minhas escolhas no WhatsApp
+      </a>
+      <button type="button" class="btn-sec" id="btnCopy">Copiar <span class="hide-sm">texto</span></button>
+      <button type="button" class="btn-reset" id="btnReset" title="Limpar rascunho">Limpar</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/imoveis-demo.js"></script>
+  <script>
+    (function () {
+      var STORE = "sp_monte_site_v1";
+
+      if (window.STEPHANIE_LOGO_SVG) {
+        document.getElementById("spLogo").innerHTML = window.STEPHANIE_LOGO_SVG({
+          primary: "#F7F5F0", accent: "#C9A46B", size: 42, radius: 11
+        });
+      }
+
+      var IMOVEIS_SIM = [
+        { titulo: "Ed. Santorini", tipo: "Apartamento", bairro: "Centro", preco: "R$ 890 mil", tags: ["3 dorms", "Suíte", "Alto padrão"], img: "assets/santorini-sala.jpg" },
+        { titulo: "Ed. Major Mendonça", tipo: "Apartamento", bairro: "Nova Yorque", preco: "R$ 620 mil", tags: ["3 dorms", "Piscina", "Financia"], img: "assets/major-mendonca-piscina.jpg" },
+        { titulo: "Casa no Morumbi", tipo: "Casa de bairro", bairro: "Morumbi", preco: "R$ 480 mil", tags: ["3 dorms", "Quintal", "Permuta"], img: "assets/casa-morumbi-quintal.jpg" },
+        { titulo: "Residência Umuarama", tipo: "Casa em condomínio", bairro: "Umuarama", preco: "R$ 950 mil", tags: ["3 suítes", "Condomínio"], img: "assets/imovel-umuarama.jpg" }
+      ];
+
+      var CLIENTES_SIM = [
+        {
+          nome: "Mariana Souza (fictício)", etapa: "Visita", urgencia: "Quente", origem: "Meta Ads",
+          desc: "Busca Apê 3 dorms no Jd. Nova Yorque até R$ 650 mil · Pagamento: Financiamento + FGTS",
+          match: "Combina com: Ed. Major Mendonça"
+        },
+        {
+          nome: "Carlos Henrique (fictício)", etapa: "Novo", urgencia: "Morno", origem: "OLX",
+          desc: "Busca Casa de bairro no Morumbi até R$ 500 mil · Pagamento: Permuta + financiamento",
+          match: "Combina com: Casa no Morumbi"
+        },
+        {
+          nome: "Patrícia Almeida (fictício)", etapa: "Em contato", urgencia: "Quente", origem: "Indicação",
+          desc: "Proprietária querendo vender casa em condomínio no Jd. Umuarama",
+          match: "Demanda: Captação de imóvel"
+        }
+      ];
+
+      var simTipoAtivo = "Todos";
+      var simCrmAtivo = "todos";
+
+      function renderSimImoveis() {
+        var marcados = Array.from(document.querySelectorAll('input[name="tipos_imovel"]:checked')).map(function (el) { return el.value; });
+        var filterWrap = document.getElementById("simPropFilters");
+        var opcoes = ["Todos"].concat(marcados.length ? marcados : ["Apartamento", "Casa de bairro", "Casa em condomínio"]);
+        if (opcoes.indexOf(simTipoAtivo) === -1) simTipoAtivo = "Todos";
+
+        filterWrap.innerHTML = opcoes.map(function (o) {
+          return '<button type="button" class="sim-btn' + (o === simTipoAtivo ? " active" : "") + '" data-sim-tipo="' + o + '">' + o + "</button>";
+        }).join("");
+
+        var lista = IMOVEIS_SIM.filter(function (i) {
+          if (simTipoAtivo === "Todos") {
+            return marcados.length === 0 || marcados.indexOf(i.tipo) !== -1;
+          }
+          return i.tipo === simTipoAtivo;
+        });
+
+        var cardsWrap = document.getElementById("simPropCards");
+        if (!lista.length) {
+          cardsWrap.innerHTML = '<div style="grid-column:1/-1;background:#FFF;padding:16px;border-radius:12px;font-size:13px;color:#586772;text-align:center;">(Sem imóvel fictício dessa categoria nesta prévia — no seu site real aparecerão os imóveis cadastrados em <strong>' + simTipoAtivo + "</strong>.)</div>";
+          return;
+        }
+        cardsWrap.innerHTML = lista.map(function (i) {
+          return (
+            '<article class="mini-prop">' +
+              '<img src="' + i.img + '" alt="' + i.titulo + '">' +
+              '<div class="mini-prop-body">' +
+                '<div class="mini-prop-price">' + i.preco + "</div>" +
+                "<strong>" + i.titulo + "</strong>" +
+                '<span style="color:#586772;">' + i.tipo + " · " + i.bairro + "</span>" +
+                '<div class="mini-prop-tags">' + i.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("simPropFilters").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-sim-tipo]");
+        if (!b) return;
+        simTipoAtivo = b.getAttribute("data-sim-tipo");
+        renderSimImoveis();
+      });
+
+      function renderSimCrm() {
+        var lista = CLIENTES_SIM.filter(function (c) {
+          if (simCrmAtivo === "todos") return true;
+          return c.etapa === simCrmAtivo || c.urgencia === simCrmAtivo || c.origem === simCrmAtivo;
+        });
+        document.getElementById("simCrmList").innerHTML = lista.map(function (c) {
+          var urgClass = c.urgencia === "Quente" ? "hot" : "warm";
+          return (
+            '<article class="crm-card">' +
+              '<div class="crm-top">' +
+                "<strong>" + c.nome + "</strong>" +
+                '<div class="crm-badges">' +
+                  '<span class="crm-badge stage">' + c.etapa + "</span>" +
+                  '<span class="crm-badge ' + urgClass + '">' + c.urgencia + "</span>" +
+                  '<span class="crm-badge">' + c.origem + "</span>" +
+                "</div>" +
+              "</div>" +
+              '<p class="crm-info">' + c.desc + "</p>" +
+              '<div><span class="crm-badge match">' + c.match + "</span></div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("simCrmFilters").addEventListener("click", function (ev) {
+        var b = ev.target.closest("[data-crm]");
+        if (!b) return;
+        simCrmAtivo = b.getAttribute("data-crm");
+        document.querySelectorAll("#simCrmFilters .sim-btn").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+        });
+        renderSimCrm();
+      });
+
+      function toast(msg) {
+        var el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window._tt);
+        window._tt = setTimeout(function () { el.classList.remove("show"); }, 2600);
+      }
+
+      function coletar() {
+        var groups = {};
+        document.querySelectorAll("[data-group]").forEach(function (g) {
+          var k = g.getAttribute("data-group");
+          var vals = Array.from(g.querySelectorAll('input[type="checkbox"]:checked, input[type="radio"]:checked')).map(function (i) { return i.value; });
+          var extraEl = g.querySelector('[data-extra="' + k + '"]');
+          groups[k] = {
+            label: g.getAttribute("data-label"),
+            vals: vals,
+            extra: extraEl ? extraEl.value.trim() : ""
+          };
+        });
+        var fields = {};
+        document.querySelectorAll("[data-field]").forEach(function (el) {
+          fields[el.getAttribute("data-field")] = el.value.trim();
+        });
+        return { groups: groups, fields: fields };
+      }
+
+      function gerarTexto() {
+        var d = coletar();
+        var lines = [];
+        lines.push("*ESCOLHAS DO SITE E CRM — STEPHANIE PIVA IMÓVEIS*");
+        lines.push("Enviado em: " + new Date().toLocaleDateString("pt-BR"));
+        lines.push("");
+
+        function addG(k) {
+          var g = d.groups[k];
+          if (!g) return;
+          var txt = g.vals.length ? g.vals.join(", ") : "(não marcado)";
+          if (g.extra) txt += " | Obs: " + g.extra;
+          lines.push("• " + g.label + ": " + txt);
+        }
+
+        lines.push("*1. ESTILO DO SITE*");
+        addG("opcao_site");
+        lines.push("");
+        lines.push("*2. IMÓVEIS E FILTROS*");
+        ["tipos_imovel", "faixas_preco", "bairros", "diferenciais", "ficha_publica", "ficha_privada"].forEach(addG);
+        lines.push("");
+        lines.push("*3. CRM DE CLIENTES*");
+        ["perfil_cliente", "forma_pagamento", "urgencia", "origens_lead", "etapas_funil", "filtros_clientes_top"].forEach(addG);
+        lines.push("");
+        lines.push("*4. CORES, REFERÊNCIAS E DADOS*");
+        addG("paleta");
+        addG("tom_voz");
+
+        var refs = [];
+        [1, 2, 3].forEach(function (n) {
+          var u = d.fields["ref" + n + "_url"];
+          var o = d.fields["ref" + n + "_note"];
+          if (u || o) refs.push("  - " + (u || "(sem link)") + (o ? " → " + o : ""));
+        });
+        if (refs.length) {
+          lines.push("• Sites de referência:");
+          lines = lines.concat(refs);
+        }
+        if (d.fields.mini_bio) lines.push("• Sobre a Stephanie: " + d.fields.mini_bio);
+        lines.push("• Nome comercial: " + (d.fields.nome_comercial || "a confirmar"));
+        lines.push("• CRECI PF: " + (d.fields.creci || "a confirmar"));
+        lines.push("• WhatsApp Business: " + (d.fields.whatsapp || "a confirmar"));
+        lines.push("• Instagram: " + (d.fields.instagram || "a confirmar"));
+        lines.push("• E-mail: " + (d.fields.email || "a confirmar"));
+        lines.push("• Domínio: " + (d.fields.dominio || "a confirmar"));
+        if (d.fields.horario) lines.push("• Horário: " + d.fields.horario);
+        if (d.fields.algo_mais) {
+          lines.push("");
+          lines.push("*ALGO MAIS?*");
+          lines.push(d.fields.algo_mais);
+        }
+        return lines.join("\n");
+      }
+
+      function atualizarProgressoELink() {
+        var d = coletar();
+        var total = 0;
+        var feitos = 0;
+        Object.keys(d.groups).forEach(function (k) {
+          total += 1;
+          if (d.groups[k].vals.length > 0 || d.groups[k].extra) feitos += 1;
+        });
+        ["creci", "whatsapp", "instagram", "dominio", "mini_bio"].forEach(function (k) {
+          total += 1;
+          if (d.fields[k]) feitos += 1;
+        });
+        var pct = Math.min(100, Math.round((feitos / total) * 100));
+        document.getElementById("progressFill").style.width = pct + "%";
+        document.getElementById("progressText").textContent = pct + "% concluído (" + feitos + "/" + total + ")";
+        document.getElementById("actionCount").textContent = pct + "% pronto";
+
+        var txt = gerarTexto();
+        document.getElementById("btnSendWa").href = "https://wa.me/?text=" + encodeURIComponent(txt);
+      }
+
+      function salvar() {
+        try {
+          localStorage.setItem(STORE, JSON.stringify(coletar()));
+          document.getElementById("saveStatus").textContent = "Rascunho salvo agora neste aparelho";
+        } catch (e) {}
+      }
+
+      function carregar() {
+        try {
+          var raw = localStorage.getItem(STORE);
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (d.groups) {
+            Object.keys(d.groups).forEach(function (k) {
+              var g = document.querySelector('[data-group="' + k + '"]');
+              if (!g) return;
+              var info = d.groups[k];
+              g.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function (inp) {
+                inp.checked = (info.vals || []).indexOf(inp.value) !== -1;
+              });
+              var extra = g.querySelector('[data-extra="' + k + '"]');
+              if (extra && info.extra) extra.value = info.extra;
+            });
+          }
+          if (d.fields) {
+            Object.keys(d.fields).forEach(function (k) {
+              var el = document.querySelector('[data-field="' + k + '"]');
+              if (el) el.value = d.fields[k];
+            });
+          }
+        } catch (e) {}
+      }
+
+      document.body.addEventListener("change", function (ev) {
+        if (ev.target.matches('input[type="checkbox"], input[type="radio"]')) {
+          if (ev.target.name === "tipos_imovel") renderSimImoveis();
+          salvar();
+          atualizarProgressoELink();
+        }
+      });
+
+      document.body.addEventListener("input", function (ev) {
+        if (ev.target.matches('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
+          if (ev.target.id === "summaryOut") return;
+          salvar();
+          atualizarProgressoELink();
+        }
+      });
+
+      document.getElementById("btnSendWa").addEventListener("click", function () {
+        var txt = gerarTexto();
+        this.href = "https://wa.me/?text=" + encodeURIComponent(txt);
+        toast("Abrindo o WhatsApp com suas escolhas prontas!");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", function () {
+        var txt = gerarTexto();
+        var box = document.getElementById("summaryBox");
+        var out = document.getElementById("summaryOut");
+        out.value = txt;
+        box.classList.add("open");
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            toast("Texto copiado! Cole no WhatsApp.");
+          }).catch(function () {
+            out.select();
+            toast("Resumo aberto abaixo para copiar.");
+          });
+        } else {
+          out.select();
+          try {
+            document.execCommand("copy");
+            toast("Texto copiado! Cole no WhatsApp.");
+          } catch (e) {
+            toast("Resumo aberto abaixo para copiar.");
+          }
+        }
+      });
+
+      document.getElementById("btnReset").addEventListener("click", function () {
+        if (!confirm("Deseja limpar as escolhas salvas neste aparelho?")) return;
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        location.reload();
+      });
+
+      carregar();
+      renderSimImoveis();
+      renderSimCrm();
+      atualizarProgressoELink();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opção 2 — Premium Editorial | Stephanie Piva Imóveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --olive: #18342E;
+      --olive-dk: #10241F;
+      --linen: #F7F4EE;
+      --linen-dk: #EDE7DC;
+      --brass: #B38B59;
+      --ink: #1F2421;
+      --muted: #5C635F;
+      --white: #FFFFFF;
+      --wa: #0F7A43;
+      --wa-h: #0B6135;
+      --border: #E0D9CD;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--linen);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .serif { font-family: 'Fraunces', Georgia, serif; font-weight: 500; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    /* Header editorial */
+    .topbar {
+      position: sticky; top: 0; z-index: 80;
+      background: rgba(247,244,238,.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-in {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .brand strong { display: block; font-family: 'Fraunces', serif; font-size: 19px; color: var(--olive); line-height: 1.1; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); }
+    .nav-links { display: flex; gap: 24px; list-style: none; font-size: 14px; font-weight: 500; }
+    .btn-wa-pill {
+      min-height: 44px; padding: 0 18px; border-radius: 999px;
+      background: var(--wa); color: #FFF; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+    }
+    .btn-wa-pill:hover { background: var(--wa-h); }
+
+    /* Hero lado a lado com retrato real + imóvel destaque */
+    .hero-ed { padding: 40px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center; }
+    .hero-ed h1 {
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.08;
+      color: var(--olive); margin-bottom: 16px; letter-spacing: -0.02em;
+    }
+    .hero-ed p.lead { font-size: 16px; color: var(--muted); max-width: 48ch; margin-bottom: 24px; }
+    .broker-card {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 8px 16px 8px 8px; border-radius: 999px;
+      background: var(--white); border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .broker-card img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: top; }
+    .broker-card strong { display: block; font-size: 13px; color: var(--olive); }
+    .broker-card span { display: block; font-size: 11px; color: var(--muted); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      min-height: 48px; padding: 0 22px; border-radius: 10px;
+      background: var(--wa); color: #FFF; font: 600 14px 'Plus Jakarta Sans', sans-serif;
+      display: inline-flex; align-items: center; justify-content: center; border: 0; cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--wa-h); }
+    .btn-secondary {
+      min-height: 48px; padding: 0 22px; border-radius: 10px;
+      border: 1.5px solid var(--olive); color: var(--olive); background: transparent;
+      font: 600 14px 'Plus Jakarta Sans', sans-serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .hero-visual {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--olive);
+      aspect-ratio: 4/3; cursor: zoom-in; width: 100%; padding: 0;
+    }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-visual-cap {
+      position: absolute; left: 14px; right: 14px; bottom: 14px;
+      background: rgba(16,36,31,.82); backdrop-filter: blur(6px); color: #F7F4EE;
+      padding: 10px 14px; border-radius: 12px; text-align: left;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .hero-visual-cap strong { display: block; font-size: 14px; }
+    .hero-visual-cap span { font-size: 12px; color: #D8D2C5; }
+
+    /* Filtros refinados */
+    .filter-strip {
+      background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .filter-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; align-items: end; }
+    .f-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .f-group input, .f-group select, .f-group textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid #CFC7B9;
+      background: #FCFBF8; font: 400 14px 'Plus Jakarta Sans', sans-serif; color: var(--ink);
+    }
+    .f-group textarea { min-height: 86px; resize: vertical; }
+
+    /* Catálogo editorial */
+    .curadoria { padding: 48px 0 60px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: clamp(26px, 4vw, 36px); color: var(--olive); line-height: 1.15; }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 48ch; }
+    .ed-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .ed-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .ed-photo {
+      position: relative; aspect-ratio: 16/10; width: 100%;
+      border: 0; padding: 0; background: var(--olive-dk); cursor: zoom-in; overflow: hidden;
+    }
+    .ed-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+    .ed-photo:hover img { transform: scale(1.03); }
+    .ed-pill {
+      position: absolute; left: 12px; top: 12px;
+      background: rgba(24,52,46,.88); color: #F7F4EE;
+      font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+    }
+    .ed-count {
+      position: absolute; right: 12px; bottom: 12px;
+      background: rgba(16,36,31,.82); color: #FFF;
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .ed-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+    .ed-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+    .ed-body h3 { font-size: 22px; color: var(--olive); line-height: 1.2; }
+    .ed-price { font-size: 19px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .ed-meta { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .ed-note { font-size: 12px; color: var(--brass); font-weight: 600; margin-bottom: 10px; }
+    .ed-specs { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; padding: 12px 0; border-top: 1px solid var(--border); margin-bottom: 14px; }
+    .ed-actions { display: flex; gap: 10px; margin-top: auto; }
+    .ed-actions .btn-secondary, .ed-actions .btn-primary { flex: 1; min-height: 44px; font-size: 13px; padding: 0 12px; }
+
+    /* Página editorial dedicada do imóvel */
+    .detail-page { display: none; padding: 30px 0 64px; }
+    .detail-page.active { display: block; }
+    .home-wrap.hidden { display: none; }
+    .back-link {
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--white);
+      color: var(--olive); font: 600 13px 'Plus Jakarta Sans', sans-serif; cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .det-hero-btn {
+      width: 100%; height: clamp(270px, 58vh, 540px);
+      background: var(--olive-dk); border-radius: 18px; overflow: hidden;
+      border: 0; padding: 0; cursor: zoom-in; display: flex; align-items: center; justify-content: center;
+    }
+    .det-hero-btn img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .det-thumbs { display: flex; gap: 10px; margin: 12px 0 24px; overflow-x: auto; }
+    .det-thumb {
+      width: 100px; height: 70px; border-radius: 10px; overflow: hidden;
+      border: 2px solid transparent; padding: 0; background: none; cursor: pointer; flex: 0 0 auto;
+    }
+    .det-thumb[aria-current="true"] { border-color: var(--brass); }
+    .det-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .det-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: start; }
+    .det-specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; }
+    .spec-box { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .spec-box strong { display: block; font-size: 18px; color: var(--olive); }
+    .spec-box span { font-size: 12px; color: var(--muted); }
+    .contact-panel {
+      background: var(--olive); color: #F7F4EE; border-radius: 18px; padding: 24px;
+    }
+    .contact-panel img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--brass); }
+
+    /* Seção de formulários com ABAS alternáveis */
+    .capture-sec { background: var(--olive-dk); color: #F7F4EE; padding: 54px 0; }
+    .capture-card {
+      background: var(--white); color: var(--ink);
+      border-radius: 20px; max-width: 760px; margin: 0 auto; overflow: hidden;
+    }
+    .tab-bar { display: grid; grid-template-columns: 1fr 1fr; background: var(--linen-dk); }
+    .tab-btn {
+      min-height: 54px; border: 0; background: transparent;
+      font: 600 14px 'Plus Jakarta Sans', sans-serif; color: var(--muted);
+      cursor: pointer; border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active { background: var(--white); color: var(--olive); border-bottom-color: var(--brass); }
+    .tab-panel { display: none; padding: 24px; }
+    .tab-panel.active { display: block; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    .ok-msg {
+      display: none; margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+      background: #E8F5EE; color: #0C5C32; font-size: 13px; font-weight: 600;
+    }
+    .ok-msg.show { display: block; }
+
+    footer { background: var(--olive); color: #E2DDD2; padding: 36px 0; font-size: 13px; border-top: 1px solid rgba(179,139,89,.28); }
+    .foot-in { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+    /* Lightbox */
+    .lightbox {
+      border: 0; padding: 0; background: transparent;
+      width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; overflow: hidden;
+    }
+    .lightbox::backdrop { background: rgba(16,36,31,.94); }
+    .lb-img { position: absolute; inset: 0; margin: auto; max-width: 96vw; max-height: 82vh; object-fit: contain; }
+    .lb-btn {
+      position: absolute; z-index: 4; border: 0; border-radius: 50%;
+      width: 46px; height: 46px; background: rgba(24,52,46,.85); color: #FFF;
+      font-size: 22px; cursor: pointer; display: grid; place-items: center;
+    }
+    .lb-close { top: 14px; right: 14px; }
+    .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+    .lb-cap {
+      position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 16px;
+      color: #F7F4EE; font-size: 13px; text-align: center; background: linear-gradient(transparent, rgba(16,36,31,.88));
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .det-layout { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .ed-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .filter-row, .form-grid { grid-template-columns: 1fr; }
+      .det-specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-ed { padding: 26px 0 32px; }
+      .tab-panel { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="spBackBar" style="background:#0F172A;color:#F8FAFC;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;padding:9px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.14);"><a href="index.html" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;">← Voltar para Monte seu Site e marcar suas escolhas</a><span style="font-size:11px;color:#CBD5E1;white-space:nowrap;">Prévia</span></div><script>if(window.self===window.top){document.getElementById("spBackBar").style.display="flex";}</script>
+  <header class="topbar">
+    <div class="container topbar-in">
+      <a href="#topo" class="brand" id="edHomeLink">
+        <span id="edLogo"></span>
+        <span><strong>Stephanie Piva</strong><span>CRECI-SP 000000-F</span></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#curadoria">Seleção de imóveis</a></li>
+        <li><a href="#atendimento">Sob encomenda ou venda</a></li>
+      </ul>
+      <a href="#" class="btn-wa-pill" id="edTopWa" target="_blank" rel="noopener noreferrer">WhatsApp direto</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <div class="home-wrap" id="homeWrap">
+      <section class="hero-ed">
+        <div class="container hero-grid">
+          <div>
+            <div class="broker-card">
+              <img src="assets/stephanie-portrait.jpg" alt="Stephanie Piva">
+              <div><strong>Stephanie Piva</strong><span>Corretora autônoma · Araçatuba/SP</span></div>
+            </div>
+            <h1>Imóveis selecionados com cuidado, sem complicação.</h1>
+            <p class="lead">Atendimento pessoal em Araçatuba para casas e apartamentos de médio e alto padrão. Veja fotos ampliadas e chame direto no WhatsApp para saber tudo sobre cada imóvel.</p>
+            <div class="hero-cta">
+              <a href="#" class="btn-primary" id="edHeroWa" target="_blank" rel="noopener noreferrer">Falar com a Stephanie</a>
+              <a href="#curadoria" class="btn-secondary">Explorar imóveis</a>
+            </div>
+          </div>
+          <button type="button" class="hero-visual" id="heroFotoBtn" aria-label="Ampliar foto do imóvel em destaque">
+            <img src="assets/imovel-umuarama.jpg" alt="Residência em destaque no Jardim Umuarama">
+            <div class="hero-visual-cap">
+              <div><strong>Residência Jardim Umuarama</strong><span>Destaque da seleção · Toque para ampliar</span></div>
+              <span style="font-weight:700;color:#E7CFAF;">Ver foto</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <section class="filter-strip">
+        <div class="container filter-row">
+          <div class="f-group">
+            <label for="edBusca">Bairro, condomínio ou nome</label>
+            <input id="edBusca" type="text" placeholder="Ex.: Santorini, Morumbi, Nova Yorque...">
+          </div>
+          <div class="f-group">
+            <label for="edTipo">Tipo de imóvel</label>
+            <select id="edTipo">
+              <option value="">Todos os tipos</option>
+              <option value="apartamento">Apartamento</option>
+              <option value="casa_bairro">Casa de bairro</option>
+              <option value="casa_condominio">Casa em condomínio</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label for="edPreco">Investimento</label>
+            <select id="edPreco">
+              <option value="">Qualquer valor</option>
+              <option value="500">Até R$ 500 mil</option>
+              <option value="900">Até R$ 900 mil</option>
+              <option value="901">Acima de R$ 900 mil</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="curadoria" id="curadoria">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <h2>Seleção em Araçatuba</h2>
+              <p>Clique em qualquer foto para ampliar ou abra a ficha completa do imóvel.</p>
+            </div>
+            <span id="edCount" style="font-size:13px;font-weight:600;color:#5C635F;"></span>
+          </div>
+          <div class="ed-grid" id="edGrid"></div>
+        </div>
+      </section>
+
+      <section class="capture-sec" id="atendimento">
+        <div class="container">
+          <div style="text-align:center;max-width:560px;margin:0 auto 24px;">
+            <h2 style="font-size:clamp(26px,4vw,36px);color:#F7F4EE;margin-bottom:8px;">Como posso ajudar hoje?</h2>
+            <p style="color:#D8D2C5;font-size:15px;">Escolha uma opção abaixo — o pedido vai direto para o acompanhamento da Stephanie.</p>
+          </div>
+          <div class="capture-card">
+            <div class="tab-bar" role="tablist">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="comprar">Procuro um imóvel</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="vender">Quero vender meu imóvel</button>
+            </div>
+            <div class="tab-panel active" id="tab-comprar">
+              <form class="form-grid" id="edFormComprar">
+                <div class="f-group"><label for="ecNome">Nome</label><input id="ecNome" required placeholder="Seu nome"></div>
+                <div class="f-group"><label for="ecWa">WhatsApp</label><input id="ecWa" required placeholder="(18) 99999-9999"></div>
+                <div class="f-group"><label for="ecBairro">Bairros de preferência</label><input id="ecBairro" placeholder="Ex.: Nova Yorque, Umuarama"></div>
+                <div class="f-group"><label for="ecValor">Faixa de valor</label><select id="ecValor"><option>Até R$ 400 mil</option><option>R$ 400 mil a R$ 700 mil</option><option>R$ 700 mil a R$ 1,2 milhão</option><option>Acima de R$ 1,2 milhão</option></select></div>
+                <div class="f-group full"><label for="ecObs">Detalhes importantes</label><textarea id="ecObs" placeholder="Dormitórios, aceita financiamento/permuta, prazo..."></textarea></div>
+                <div class="full"><button type="submit" class="btn-primary" style="width:100%;">Enviar perfil de busca</button></div>
+              </form>
+              <div class="ok-msg" id="edOkComprar">Perfil recebido! A Stephanie já pode cruzar seu pedido com os próximos imóveis.</div>
+            </div>
+            <div class="tab-panel" id="tab-vender">
+              <form class="form-grid" id="edFormVender">
+                <div class="f-group"><label for="evNome">Nome do proprietário</label><input id="evNome" required placeholder="Seu nome"></div>
+                <div class="f-group"><label for="evWa">WhatsApp</label><input id="evWa" required placeholder="(18) 99999-9999"></div>
+                <div class="f-group"><label for="evTipo">Tipo do imóvel</label><select id="evTipo"><option>Apartamento</option><option>Casa de bairro</option><option>Casa em condomínio</option><option>Terreno</option></select></div>
+                <div class="f-group"><label for="evValor">Valor pretendido</label><input id="evValor" placeholder="Ex.: R$ 650.000"></div>
+                <div class="f-group full"><label for="evObs">Bairro e principais diferenciais</label><textarea id="evObs" placeholder="Conte um pouco sobre o imóvel..."></textarea></div>
+                <div class="full"><button type="submit" class="btn-primary" style="width:100%;">Solicitar avaliação de venda</button></div>
+              </form>
+              <div class="ok-msg" id="edOkVender">Imóvel recebido! A Stephanie retorna no WhatsApp para conversar sobre a divulgação.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PÁGINA EDITORIAL DEDICADA DO IMÓVEL -->
+    <div class="detail-page" id="detailPage">
+      <div class="container">
+        <button type="button" class="back-link" id="edBackBtn">← Voltar à seleção</button>
+        <div id="edDetailBody"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot-in">
+      <div><strong class="serif" style="font-size:17px;color:#FFF;">Stephanie Piva Imóveis</strong><br>CRECI-SP 000000-F (a confirmar) · Araçatuba e região/SP</div>
+      <div>Valores ilustrativos para demonstração (exceto Ref. 105).</div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="edLightbox" aria-label="Galeria ampliada">
+    <button type="button" class="lb-btn lb-close" id="edLbClose" aria-label="Fechar">&times;</button>
+    <img class="lb-img" id="edLbImg" src="" alt="">
+    <button type="button" class="lb-btn lb-prev" id="edLbPrev" aria-label="Anterior">‹</button>
+    <button type="button" class="lb-btn lb-next" id="edLbNext" aria-label="Próxima">›</button>
+    <p class="lb-cap" id="edLbCap"></p>
+  </dialog>
+
+  <script src="assets/imoveis-demo.js"></script>
+  <script>
+    (function () {
+      var imoveis = window.STEPHANIE_IMOVEIS;
+      var track = window.STEPHANIE_TRACK;
+      var fotosLb = [];
+      var idxLb = 0;
+
+      document.getElementById("edLogo").innerHTML = window.STEPHANIE_LOGO_SVG({ primary: "#18342E", accent: "#B38B59", size: 38, radius: 10 });
+      var waGeral = track.buildWhatsAppUrl("Olá, Stephanie! Vi sua seleção de imóveis e gostaria de conversar.");
+      ["edTopWa", "edHeroWa"].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.href = waGeral;
+        el.addEventListener("click", function () { track.registrarEvento("whatsapp_click", { local: id }); });
+      });
+
+      function openLb(fotos, idx) {
+        fotosLb = fotos || [];
+        idxLb = idx || 0;
+        updateLb();
+        document.getElementById("edLightbox").showModal();
+      }
+      function updateLb() {
+        var f = fotosLb[idxLb];
+        document.getElementById("edLbImg").src = f.src;
+        document.getElementById("edLbCap").textContent = (idxLb + 1) + "/" + fotosLb.length + " — " + (f.legenda || "");
+        var multi = fotosLb.length > 1;
+        document.getElementById("edLbPrev").style.display = multi ? "grid" : "none";
+        document.getElementById("edLbNext").style.display = multi ? "grid" : "none";
+      }
+      document.getElementById("edLbClose").addEventListener("click", function () { document.getElementById("edLightbox").close(); });
+      document.getElementById("edLbPrev").addEventListener("click", function () { idxLb = (idxLb - 1 + fotosLb.length) % fotosLb.length; updateLb(); });
+      document.getElementById("edLbNext").addEventListener("click", function () { idxLb = (idxLb + 1) % fotosLb.length; updateLb(); });
+      document.getElementById("edLightbox").addEventListener("click", function (ev) { if (ev.target === this) this.close(); });
+
+      document.getElementById("heroFotoBtn").addEventListener("click", function () {
+        openLb(imoveis[3].fotos, 0);
+      });
+
+      function render() {
+        var q = document.getElementById("edBusca").value.trim().toLowerCase();
+        var t = document.getElementById("edTipo").value;
+        var p = document.getElementById("edPreco").value;
+        var list = imoveis.filter(function (i) {
+          if (t && i.tipo !== t) return false;
+          if (p === "500" && i.preco > 500000) return false;
+          if (p === "900" && i.preco > 900000) return false;
+          if (p === "901" && i.preco <= 900000) return false;
+          if (q && (i.titulo + " " + i.bairro + " " + i.ref).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        document.getElementById("edCount").textContent = list.length + (list.length === 1 ? " imóvel" : " imóveis");
+        var grid = document.getElementById("edGrid");
+        if (!list.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;background:#FFF;padding:28px;border-radius:16px;text-align:center;border:1px solid #E0D9CD;"><p>Nenhum imóvel nesse filtro. <a href="#atendimento" style="color:#18342E;font-weight:700;text-decoration:underline;">Deixe seu perfil de busca aqui</a>.</p></div>';
+          return;
+        }
+        grid.innerHTML = list.map(function (i) {
+          return (
+            '<article class="ed-card">' +
+              '<button type="button" class="ed-photo" data-zoom="' + i.id + '" aria-label="Ampliar fotos de ' + i.titulo + '">' +
+                '<img src="' + i.fotos[0].src + '" alt="' + i.titulo + '" loading="lazy">' +
+                '<span class="ed-pill">' + i.padrao + " · Ref. " + i.ref + "</span>" +
+                '<span class="ed-count">' + i.fotos.length + " fotos · ampliar</span>" +
+              "</button>" +
+              '<div class="ed-body">' +
+                '<div class="ed-top"><h3>' + i.titulo + '</h3><span class="ed-price">' + i.precoLabel + "</span></div>" +
+                '<div class="ed-meta">' + i.bairro + " — " + i.cidade + "</div>" +
+                '<div class="ed-note">' + i.tipoLabel + " (" + i.precoNota + ")</div>" +
+                '<div class="ed-specs"><span>' + i.quartos + ' dorms</span><span>' + i.suites + ' suíte</span><span>' + i.vagas + ' vagas</span><span>' + i.area + "</span></div>" +
+                '<div class="ed-actions">' +
+                  '<button type="button" class="btn-secondary" data-open="' + i.id + '">Abrir página</button>' +
+                  '<a class="btn-primary" href="' + track.buildWhatsAppUrl(i) + '" target="_blank" rel="noopener noreferrer" data-wa="' + i.ref + '">WhatsApp</a>' +
+                "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("edBusca").addEventListener("input", render);
+      document.getElementById("edTipo").addEventListener("change", render);
+      document.getElementById("edPreco").addEventListener("change", render);
+
+      document.getElementById("edGrid").addEventListener("click", function (ev) {
+        var z = ev.target.closest("[data-zoom]");
+        if (z) {
+          var im = imoveis.find(function (x) { return x.id === z.getAttribute("data-zoom"); });
+          if (im) openLb(im.fotos, 0);
+          return;
+        }
+        var o = ev.target.closest("[data-open]");
+        if (o) {
+          var imo = imoveis.find(function (x) { return x.id === o.getAttribute("data-open"); });
+          if (imo) openDetail(imo);
+          return;
+        }
+        var w = ev.target.closest("[data-wa]");
+        if (w) track.registrarEvento("whatsapp_click", { ref: w.getAttribute("data-wa"), tela: "editorial_card" });
+      });
+
+      function openDetail(i) {
+        track.registrarEvento("view_imovel", { ref: i.ref });
+        var cur = 0;
+        var body = document.getElementById("edDetailBody");
+        body.innerHTML =
+          '<button type="button" class="det-hero-btn" id="edDetImgBtn" aria-label="Ampliar foto"><img id="edDetImg" src="' + i.fotos[0].src + '" alt="' + i.fotos[0].legenda + '"></button>' +
+          '<div class="det-thumbs">' + i.fotos.map(function (f, k) {
+            return '<button type="button" class="det-thumb" data-k="' + k + '" aria-current="' + (k === 0) + '"><img src="' + f.src + '" alt=""></button>';
+          }).join("") + "</div>" +
+          '<div class="det-layout">' +
+            "<div>" +
+              '<p style="font-size:13px;color:#B38B59;font-weight:700;">' + i.padrao + " · Ref. " + i.ref + "</p>" +
+              '<h1 style="font-size:clamp(26px,4vw,38px);color:#18342E;line-height:1.12;margin:6px 0;">' + i.titulo + "</h1>" +
+              '<p style="color:#5C635F;">' + i.bairro + " — " + i.cidade + "</p>" +
+              '<div class="det-specs-grid">' +
+                '<div class="spec-box"><strong>' + i.quartos + '</strong><span>Dormitórios</span></div>' +
+                '<div class="spec-box"><strong>' + i.suites + '</strong><span>Suítes</span></div>' +
+                '<div class="spec-box"><strong>' + i.vagas + '</strong><span>Vagas</span></div>' +
+                '<div class="spec-box"><strong>' + i.area + '</strong><span>Área</span></div>' +
+              "</div>" +
+              '<p style="font-size:15px;margin-bottom:14px;">' + i.descricao + "</p>" +
+              '<ul style="padding-left:18px;display:grid;gap:6px;font-size:14px;">' + i.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" +
+            "</div>" +
+            '<aside class="contact-panel">' +
+              '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">' +
+                '<img src="' + window.STEPHANIE_CONFIG.retrato + '" alt="Stephanie Piva">' +
+                '<div><strong style="display:block;font-size:16px;">Stephanie Piva</strong><span style="font-size:12px;color:#D8D2C5;">CRECI-SP 000000-F</span></div>' +
+              "</div>" +
+              '<div style="font-size:26px;font-weight:700;">' + i.precoLabel + "</div>" +
+              '<div style="font-size:12px;color:#D8D2C5;margin-bottom:16px;">(' + i.precoNota + ") · Condomínio: " + i.condominio + "</div>" +
+              '<a class="btn-primary" style="width:100%;" id="edDetWa" href="' + track.buildWhatsAppUrl(i) + '" target="_blank" rel="noopener noreferrer">Conversar sobre este imóvel</a>' +
+            "</aside>" +
+          "</div>";
+
+        document.getElementById("homeWrap").classList.add("hidden");
+        document.getElementById("detailPage").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("edDetImgBtn").addEventListener("click", function () { openLb(i.fotos, cur); });
+        document.getElementById("edDetWa").addEventListener("click", function () { track.registrarEvento("whatsapp_click", { ref: i.ref, tela: "editorial_detalhe" }); });
+        body.querySelectorAll(".det-thumb").forEach(function (t) {
+          t.addEventListener("click", function () {
+            cur = Number(t.getAttribute("data-k"));
+            document.getElementById("edDetImg").src = i.fotos[cur].src;
+            body.querySelectorAll(".det-thumb").forEach(function (x, j) { x.setAttribute("aria-current", String(j === cur)); });
+          });
+        });
+      }
+
+      document.getElementById("edBackBtn").addEventListener("click", function () {
+        document.getElementById("detailPage").classList.remove("active");
+        document.getElementById("homeWrap").classList.remove("hidden");
+      });
+      document.getElementById("edHomeLink").addEventListener("click", function () {
+        document.getElementById("detailPage").classList.remove("active");
+        document.getElementById("homeWrap").classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+            b.setAttribute("aria-selected", String(b === btn));
+          });
+          document.getElementById("tab-comprar").classList.toggle("active", target === "comprar");
+          document.getElementById("tab-vender").classList.toggle("active", target === "vender");
+        });
+      });
+
+      document.getElementById("edFormComprar").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        track.registrarEvento("lead_comprar", { nome: document.getElementById("ecNome").value });
+        document.getElementById("edOkComprar").classList.add("show");
+        this.reset();
+      });
+      document.getElementById("edFormVender").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        track.registrarEvento("lead_vender", { nome: document.getElementById("evNome").value });
+        document.getElementById("edOkVender").classList.add("show");
+        this.reset();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opção 1 — Base QCON | Stephanie Piva Imóveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0D1B2A;
+      --gold: #A07040;
+      --gold-lt: #C9A46B;
+      --gold-dk: #8F6234;
+      --cream: #F5F0E8;
+      --cream-dk: #EAE3D6;
+      --text: #1E3448;
+      --muted: #55636F;
+      --white: #FFFFFF;
+      --wa: #0D8043;
+      --wa-h: #0A6B38;
+      --border: rgba(13,27,42,.12);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(245,240,232,.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(160,112,64,.22);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 12px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-brand-txt { line-height: 1.15; white-space: nowrap; }
+    .nav-brand-txt strong { display: block; font-size: 18px; color: var(--navy); font-weight: 700; }
+    .nav-brand-txt span { display: block; font-size: 11px; color: var(--muted); }
+    .nav-links { display: flex; gap: 22px; list-style: none; font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--gold); }
+    .btn-wa-sm {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 16px; border-radius: 999px;
+      background: var(--wa); color: #FFF; font-size: 14px; font-weight: 600;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-wa-sm:hover { background: var(--wa-h); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      color: #F7F3EC;
+      padding: 64px 0 56px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('assets/hero-bg.jpg') center/cover no-repeat;
+      opacity: .24;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(13,27,42,.86) 0%, rgba(13,27,42,.92) 100%);
+    }
+    .hero .container { position: relative; z-index: 2; }
+    .hero-kicker { font-size: 13px; color: var(--gold-lt); font-weight: 500; margin-bottom: 12px; }
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.12; font-weight: 700;
+      max-width: 18ch; margin-bottom: 14px;
+    }
+    .hero-sub { font-size: 16px; color: #D7DFE6; max-width: 54ch; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+    .btn-wa {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px; border-radius: 10px;
+      background: var(--wa); color: #FFF; font-weight: 600; font-size: 15px; border: 0; cursor: pointer;
+    }
+    .btn-wa:hover { background: var(--wa-h); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px; border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,.45); color: #FFF; font-weight: 600; font-size: 15px;
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+      padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); max-width: 680px;
+    }
+    .hero-stat strong { display: block; font-size: 18px; color: var(--gold-lt); }
+    .hero-stat span { font-size: 13px; color: #CBD4DC; }
+
+    /* Busca */
+    .search-sec { background: var(--white); padding: 28px 0; border-bottom: 1px solid var(--border); }
+    .search-sec h2 { font-size: 20px; color: var(--navy); margin-bottom: 14px; }
+    .pastilhas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pastilha {
+      min-height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--cream); color: var(--text);
+      font: 500 13px 'Outfit', sans-serif; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .pastilha.ativa { background: var(--navy); border-color: var(--navy); color: #FFF; }
+    .pastilha-conta {
+      font-size: 11px; padding: 2px 7px; border-radius: 999px;
+      background: rgba(13,27,42,.1); color: inherit;
+    }
+    .pastilha.ativa .pastilha-conta { background: rgba(255,255,255,.2); }
+    .search-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border-radius: 10px; border: 1px solid #C8C1B4;
+      background: #FCFBF8; color: var(--text); font: 400 14px 'Outfit', sans-serif;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+
+    /* Grade */
+    .catalog { padding: 44px 0 56px; }
+    .sec-head { margin-bottom: 24px; }
+    .sec-head h2 { font-size: clamp(24px, 4vw, 32px); color: var(--navy); margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card-foto-btn {
+      position: relative; width: 100%; border: 0; padding: 0; background: var(--navy);
+      cursor: zoom-in; aspect-ratio: 4/3; overflow: hidden; display: block;
+    }
+    .card-foto-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+    .card-foto-btn:hover img { transform: scale(1.03); }
+    .card-badge-fotos {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(13,27,42,.78); color: #FFF;
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    }
+    .card-ref-badge {
+      position: absolute; left: 10px; top: 10px;
+      background: rgba(245,240,232,.95); color: var(--navy);
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px;
+    }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .card-tipo { font-size: 12px; font-weight: 600; color: var(--gold-dk); margin-bottom: 4px; }
+    .card-price { font-size: 22px; font-weight: 700; color: var(--navy); }
+    .card-price small { font-size: 11px; font-weight: 400; color: var(--muted); display: block; margin-bottom: 6px; }
+    .card-title { font-size: 17px; font-weight: 600; color: var(--navy); margin-bottom: 4px; line-height: 1.3; }
+    .card-loc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .card-feats {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      font-size: 13px; color: var(--text); margin-bottom: 14px;
+    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+    .btn-det {
+      min-height: 44px; border-radius: 9px; border: 1.5px solid var(--navy);
+      background: transparent; color: var(--navy); font: 600 13px 'Outfit', sans-serif;
+      cursor: pointer; padding: 0 10px;
+    }
+    .btn-det:hover { background: var(--cream); }
+    .btn-card-wa {
+      min-height: 44px; border-radius: 9px; background: var(--wa); color: #FFF;
+      font: 600 13px 'Outfit', sans-serif; display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 10px;
+    }
+    .btn-card-wa:hover { background: var(--wa-h); }
+    .no-results {
+      grid-column: 1 / -1; background: var(--white); border: 1px dashed #C8C1B4;
+      border-radius: 14px; padding: 32px 20px; text-align: center;
+    }
+
+    /* Detalhe do imóvel (visão estilo imovel.ejs do QCON) */
+    .detail-view { display: none; padding: 28px 0 64px; }
+    .detail-view.active { display: block; }
+    .home-view.hidden { display: none; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 44px; padding: 0 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--white);
+      color: var(--navy); font: 600 14px 'Outfit', sans-serif; cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .det-gallery { margin-bottom: 24px; }
+    .det-main-photo {
+      width: 100%; height: clamp(260px, 56vh, 520px);
+      background: var(--navy); border-radius: 12px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; border: 0; padding: 0; cursor: zoom-in;
+    }
+    .det-main-photo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .det-legenda { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .det-thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .det-thumb {
+      width: 96px; height: 70px; border-radius: 8px; overflow: hidden;
+      border: 2px solid transparent; padding: 0; background: none; cursor: pointer; flex: 0 0 auto;
+    }
+    .det-thumb[aria-current="true"] { border-color: var(--gold); }
+    .det-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .det-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 28px; align-items: start; }
+    .det-bullets { list-style: none; display: grid; gap: 8px; margin-top: 16px; }
+    .det-bullets li { padding: 10px 12px; background: var(--white); border-radius: 10px; border: 1px solid var(--border); font-size: 14px; }
+    .det-side {
+      background: var(--white); border-radius: 14px; padding: 20px;
+      border: 1px solid var(--border); position: sticky; top: 84px;
+    }
+    .broker-mini {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .broker-mini img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: top; }
+
+    /* Faixa escura + formulários */
+    .forms-band { background: var(--navy); color: #F5F0E8; padding: 48px 0; }
+    .forms-band .sec-head h2 { color: #FFFFFF; }
+    .forms-band .sec-head p { color: #CBD4DC; }
+    .forms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-card {
+      background: var(--white); color: var(--text);
+      border-radius: 14px; padding: 22px;
+      border-top: 4px solid var(--gold);
+    }
+    .form-card h3 { font-size: 20px; color: var(--navy); margin-bottom: 6px; }
+    .form-card > p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .form-stack { display: grid; gap: 12px; }
+    .lgpd { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; color: var(--muted); }
+    .lgpd input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+    .form-ok {
+      display: none; margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+      background: #E8F5EE; color: #0B5D32; font-size: 13px; font-weight: 500;
+    }
+    .form-ok.show { display: block; }
+
+    /* Footer */
+    footer { background: #09131E; color: #CBD4DC; padding: 34px 0; font-size: 13px; }
+    .foot-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+
+    /* Lightbox <dialog> nativo */
+    .lightbox {
+      border: 0; padding: 0; background: transparent;
+      width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh;
+      overflow: hidden;
+    }
+    .lightbox::backdrop { background: rgba(9,19,30,.94); }
+    .lb-img {
+      position: absolute; inset: 0; margin: auto;
+      max-width: 96vw; max-height: 82vh; width: auto; height: auto; object-fit: contain;
+    }
+    .lb-btn {
+      position: absolute; z-index: 4; border: 0; border-radius: 50%;
+      background: rgba(13,27,42,.75); color: #FFF; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .lb-close { top: 14px; right: 14px; width: 46px; height: 46px; font-size: 26px; }
+    .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); width: 46px; height: 46px; font-size: 20px; }
+    .lb-prev { left: 10px; }
+    .lb-next { right: 10px; }
+    .lb-count {
+      position: absolute; top: 18px; left: 16px; z-index: 4;
+      background: rgba(13,27,42,.75); color: #FFF; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .lb-caption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+      padding: 14px 18px; text-align: center; color: #F5F0E8; font-size: 13px;
+      background: linear-gradient(transparent, rgba(9,19,30,.85));
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .det-grid { grid-template-columns: 1fr; }
+      .det-side { position: static; }
+    }
+    @media (max-width: 640px) {
+      .grid, .search-bar, .forms-grid { grid-template-columns: 1fr; }
+      .hero { padding: 42px 0 38px; }
+      .hero-stats { grid-template-columns: 1fr; gap: 10px; }
+      .btn-wa-sm .txt-desk { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="spBackBar" style="background:#0F172A;color:#F8FAFC;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;padding:9px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.14);"><a href="index.html" style="color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;">← Voltar para Monte seu Site e marcar suas escolhas</a><span style="font-size:11px;color:#CBD5E1;white-space:nowrap;">Prévia</span></div><script>if(window.self===window.top){document.getElementById("spBackBar").style.display="flex";}</script>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#topo" class="nav-brand" id="navHomeLink">
+        <span id="navLogo"></span>
+        <span class="nav-brand-txt">
+          <strong>Stephanie Piva</strong>
+          <span>CRECI-SP 000000-F</span>
+        </span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#busca">Buscar</a></li>
+        <li><a href="#imoveis">Imóveis</a></li>
+        <li><a href="#formularios">Anunciar ou encomendar</a></li>
+      </ul>
+      <a href="#" class="btn-wa-sm" id="navWaBtn" target="_blank" rel="noopener noreferrer">
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- VISÃO HOME -->
+    <div class="home-view" id="homeView">
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <p class="hero-kicker">Stephanie Piva Imóveis · Araçatuba e região</p>
+          <h1>Seu próximo imóvel com atendimento direto.</h1>
+          <p class="hero-sub">Casas e apartamentos selecionados em Araçatuba. Amplie as fotos para ver cada detalhe e fale comigo direto no WhatsApp quando quiser agendar visita.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn-wa" id="heroWaBtn" target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>
+            <a href="#imoveis" class="btn-outline">Ver imóveis disponíveis</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>Direto no celular</strong><span>Resposta rápida sem burocracia</span></div>
+            <div class="hero-stat"><strong>Médio e alto padrão</strong><span>Bairros e condomínios em Araçatuba</span></div>
+            <div class="hero-stat"><strong>CRECI PF ativo</strong><span>Segurança na compra e na venda</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-sec" id="busca">
+        <div class="container">
+          <h2>Buscar imóveis</h2>
+          <div class="pastilhas" id="pastilhas"></div>
+          <div class="search-bar">
+            <div class="field">
+              <label for="filtroPreco">Faixa de preço</label>
+              <select id="filtroPreco">
+                <option value="">Qualquer valor</option>
+                <option value="400">Até R$ 400 mil</option>
+                <option value="650">Até R$ 650 mil</option>
+                <option value="900">Até R$ 900 mil</option>
+                <option value="901">Acima de R$ 900 mil</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filtroLocal">Bairro ou imóvel</label>
+              <input type="text" id="filtroLocal" placeholder="Ex.: Morumbi, Santorini, Umuarama...">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog" id="imoveis">
+        <div class="container">
+          <div class="sec-head">
+            <h2>Imóveis disponíveis</h2>
+            <p>Toque na foto para ampliar em tela cheia ou chame direto no WhatsApp com a referência já preenchida.</p>
+          </div>
+          <div class="grid" id="propertyGrid"></div>
+        </div>
+      </section>
+
+      <section class="forms-band" id="formularios">
+        <div class="container">
+          <div class="sec-head">
+            <h2>Não achou o que procura ou quer vender?</h2>
+            <p>Envie seus dados rapidinho — o contato já entra organizado para retorno direto da Stephanie.</p>
+          </div>
+          <div class="forms-grid">
+            <article class="form-card">
+              <h3>Quero vender / anunciar meu imóvel</h3>
+              <p>Divulgo no site, portais e anúncios pagos filtrando os interessados reais.</p>
+              <form class="form-stack" id="formVender">
+                <div class="field"><label for="vNome">Seu nome</label><input id="vNome" required placeholder="Nome completo"></div>
+                <div class="field"><label for="vWa">WhatsApp</label><input id="vWa" required placeholder="(18) 99999-9999"></div>
+                <div class="field">
+                  <label for="vTipo">Tipo do imóvel</label>
+                  <select id="vTipo"><option>Casa de bairro</option><option>Casa em condomínio</option><option>Apartamento</option><option>Terreno / Outro</option></select>
+                </div>
+                <div class="field"><label for="vBairro">Bairro e valor pretendido</label><input id="vBairro" placeholder="Ex.: Morumbi — R$ 480 mil"></div>
+                <label class="lgpd"><input type="checkbox" required><span>Autorizo a Stephanie Piva a entrar em contato sobre este imóvel (LGPD).</span></label>
+                <button class="btn-wa" type="submit">Enviar imóvel para avaliação</button>
+                <div class="form-ok" id="okVender">Recebido! Seu imóvel foi registrado para contato direto da Stephanie.</div>
+              </form>
+            </article>
+
+            <article class="form-card">
+              <h3>Procuro um imóvel fora da lista</h3>
+              <p>Me diga o perfil desejado que busco opções compatíveis e aviso assim que entrar.</p>
+              <form class="form-stack" id="formComprar">
+                <div class="field"><label for="cNome">Seu nome</label><input id="cNome" required placeholder="Nome completo"></div>
+                <div class="field"><label for="cWa">WhatsApp</label><input id="cWa" required placeholder="(18) 99999-9999"></div>
+                <div class="field">
+                  <label for="cFaixa">Faixa de valor</label>
+                  <select id="cFaixa"><option>Até R$ 400 mil</option><option>R$ 400 mil a R$ 650 mil</option><option>R$ 650 mil a R$ 950 mil</option><option>Acima de R$ 950 mil</option></select>
+                </div>
+                <div class="field"><label for="cObs">O que você procura?</label><textarea id="cObs" placeholder="Ex.: Casa 3 quartos com quintal, aceita financiamento..."></textarea></div>
+                <label class="lgpd"><input type="checkbox" required><span>Autorizo o contato pelo WhatsApp com opções compatíveis (LGPD).</span></label>
+                <button class="btn-wa" type="submit">Registrar minha busca</button>
+                <div class="form-ok" id="okComprar">Pronto! Sua busca foi cadastrada no atendimento da Stephanie.</div>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VISÃO DETALHE DO IMÓVEL (ESPELHA /imovel/:slug DO QCON) -->
+    <div class="detail-view" id="detailView">
+      <div class="container">
+        <button type="button" class="back-btn" id="btnVoltar">← Voltar para os imóveis</button>
+        <div id="detailContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container foot-grid">
+      <div>
+        <strong style="color:#FFF;display:block;font-size:15px;">Stephanie Piva Imóveis</strong>
+        <span>Corretora de Imóveis · CRECI-SP 000000-F (a confirmar) · Araçatuba e região/SP</span>
+      </div>
+      <div>Valores ilustrativos para validação visual (exceto Ref. 105).</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox nativa -->
+  <dialog class="lightbox" id="lightbox" aria-label="Fotos ampliadas do imóvel">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fechar galeria">&times;</button>
+    <span class="lb-count" id="lbCount">1 / 1</span>
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior">‹</button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Próxima foto">›</button>
+    <p class="lb-caption" id="lbCaption"></p>
+  </dialog>
+
+  <script src="assets/imoveis-demo.js"></script>
+  <script>
+    (function () {
+      var imoveis = window.STEPHANIE_IMOVEIS;
+      var track = window.STEPHANIE_TRACK;
+      var tipoAtivo = "";
+      var lbFotos = [];
+      var lbIdx = 0;
+
+      document.getElementById("navLogo").innerHTML = window.STEPHANIE_LOGO_SVG({ primary: "#0D1B2A", accent: "#A07040", size: 38, radius: 9 });
+
+      var waGeral = track.buildWhatsAppUrl("Olá, Stephanie! Vim pelo site e quero informações sobre imóveis em Araçatuba.");
+      ["navWaBtn", "heroWaBtn"].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.href = waGeral;
+        el.addEventListener("click", function () { track.registrarEvento("whatsapp_click", { local: id }); });
+      });
+
+      function abrirLightbox(fotos, indice) {
+        lbFotos = fotos || [];
+        if (!lbFotos.length) return;
+        lbIdx = indice || 0;
+        renderLightbox();
+        document.getElementById("lightbox").showModal();
+      }
+      function renderLightbox() {
+        var f = lbFotos[lbIdx];
+        document.getElementById("lbImg").src = f.src;
+        document.getElementById("lbImg").alt = f.legenda || "";
+        document.getElementById("lbCaption").textContent = f.legenda || "";
+        document.getElementById("lbCount").textContent = (lbIdx + 1) + " / " + lbFotos.length;
+        var multi = lbFotos.length > 1;
+        document.getElementById("lbPrev").style.display = multi ? "grid" : "none";
+        document.getElementById("lbNext").style.display = multi ? "grid" : "none";
+      }
+      document.getElementById("lbClose").addEventListener("click", function () { document.getElementById("lightbox").close(); });
+      document.getElementById("lbPrev").addEventListener("click", function () { lbIdx = (lbIdx - 1 + lbFotos.length) % lbFotos.length; renderLightbox(); });
+      document.getElementById("lbNext").addEventListener("click", function () { lbIdx = (lbIdx + 1) % lbFotos.length; renderLightbox(); });
+      document.getElementById("lightbox").addEventListener("click", function (ev) { if (ev.target === this) this.close(); });
+
+      function montarPastilhas() {
+        var cont = {};
+        imoveis.forEach(function (i) { cont[i.tipo] = (cont[i.tipo] || 0) + 1; });
+        var defs = [
+          { v: "", r: "Todos", n: imoveis.length },
+          { v: "apartamento", r: "Apartamentos", n: cont.apartamento || 0 },
+          { v: "casa_bairro", r: "Casas de bairro", n: cont.casa_bairro || 0 },
+          { v: "casa_condominio", r: "Condomínio", n: cont.casa_condominio || 0 },
+        ];
+        var wrap = document.getElementById("pastilhas");
+        wrap.innerHTML = defs.map(function (d) {
+          return '<button type="button" class="pastilha' + (d.v === tipoAtivo ? " ativa" : "") + '" data-v="' + d.v + '">' + d.r + ' <span class="pastilha-conta">' + d.n + "</span></button>";
+        }).join("");
+      }
+
+      document.getElementById("pastilhas").addEventListener("click", function (ev) {
+        var btn = ev.target.closest(".pastilha");
+        if (!btn) return;
+        tipoAtivo = btn.getAttribute("data-v");
+        montarPastilhas();
+        renderGrid();
+      });
+      document.getElementById("filtroPreco").addEventListener("change", renderGrid);
+      document.getElementById("filtroLocal").addEventListener("input", renderGrid);
+
+      function filtrar() {
+        var pMax = document.getElementById("filtroPreco").value;
+        var q = document.getElementById("filtroLocal").value.trim().toLowerCase();
+        return imoveis.filter(function (i) {
+          if (tipoAtivo && i.tipo !== tipoAtivo) return false;
+          if (pMax === "400" && i.preco > 400000) return false;
+          if (pMax === "650" && i.preco > 650000) return false;
+          if (pMax === "900" && i.preco > 900000) return false;
+          if (pMax === "901" && i.preco <= 900000) return false;
+          if (q && (i.titulo + " " + i.bairro + " " + i.cidade + " " + i.ref).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+      }
+
+      function renderGrid() {
+        var lista = filtrar();
+        var grid = document.getElementById("propertyGrid");
+        if (!lista.length) {
+          grid.innerHTML = '<div class="no-results"><p style="font-weight:600;color:#0D1B2A;margin-bottom:6px;">Nenhum imóvel encontrado com esses filtros.</p><p style="color:#55636F;margin-bottom:14px;">Me diga o perfil que você procura que aviso assim que entrar.</p><a class="btn-wa" href="#formularios">Enviar meu perfil de busca</a></div>';
+          return;
+        }
+        grid.innerHTML = lista.map(function (i) {
+          return (
+            '<article class="card">' +
+              '<button type="button" class="card-foto-btn" data-zoom="' + i.id + '" aria-label="Ampliar fotos de ' + i.titulo + '">' +
+                '<img src="' + i.fotos[0].src + '" alt="' + i.titulo + '" loading="lazy">' +
+                '<span class="card-ref-badge">Ref. ' + i.ref + "</span>" +
+                '<span class="card-badge-fotos">Ampliar (' + i.fotos.length + ")</span>" +
+              "</button>" +
+              '<div class="card-body">' +
+                '<div class="card-tipo">' + i.tipoLabel + " · " + i.padrao + "</div>" +
+                '<div class="card-price">' + i.precoLabel + "<small>(" + i.precoNota + ")</small></div>" +
+                '<h3 class="card-title">' + i.titulo + "</h3>" +
+                '<div class="card-loc">' + i.bairro + " — " + i.cidade + "</div>" +
+                '<div class="card-feats"><span>' + i.quartos + ' dorms</span><span>' + i.vagas + ' vagas</span><span>' + i.area + "</span></div>" +
+                '<div class="card-actions">' +
+                  '<button type="button" class="btn-det" data-det="' + i.id + '">Ver detalhes</button>' +
+                  '<a class="btn-card-wa" href="' + track.buildWhatsAppUrl(i) + '" target="_blank" rel="noopener noreferrer" data-wa="' + i.id + '">WhatsApp</a>' +
+                "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("propertyGrid").addEventListener("click", function (ev) {
+        var zoom = ev.target.closest("[data-zoom]");
+        if (zoom) {
+          var im = imoveis.find(function (x) { return x.id === zoom.getAttribute("data-zoom"); });
+          if (im) abrirLightbox(im.fotos, 0);
+          return;
+        }
+        var det = ev.target.closest("[data-det]");
+        if (det) {
+          var imd = imoveis.find(function (x) { return x.id === det.getAttribute("data-det"); });
+          if (imd) abrirDetalhe(imd);
+          return;
+        }
+        var wa = ev.target.closest("[data-wa]");
+        if (wa) {
+          track.registrarEvento("whatsapp_click", { imovel: wa.getAttribute("data-wa"), tela: "card" });
+        }
+      });
+
+      function abrirDetalhe(i) {
+        track.registrarEvento("view_imovel", { ref: i.ref });
+        var idx = 0;
+        var el = document.getElementById("detailContent");
+        el.innerHTML =
+          '<div class="det-gallery">' +
+            '<button type="button" class="det-main-photo" id="detMainBtn" aria-label="Ampliar foto">' +
+              '<img id="detMainImg" src="' + i.fotos[0].src + '" alt="' + i.fotos[0].legenda + '">' +
+            "</button>" +
+            '<p class="det-legenda" id="detLeg">' + i.fotos[0].legenda + " (toque na foto para ampliar)</p>" +
+            '<div class="det-thumbs">' +
+              i.fotos.map(function (f, k) {
+                return '<button type="button" class="det-thumb" data-k="' + k + '" aria-current="' + (k === 0) + '"><img src="' + f.src + '" alt=""></button>';
+              }).join("") +
+            "</div>" +
+          "</div>" +
+          '<div class="det-grid">' +
+            "<div>" +
+              '<div class="card-tipo">' + i.tipoLabel + " · Ref. " + i.ref + " · " + i.padrao + "</div>" +
+              '<h1 style="font-size:clamp(24px,4vw,34px);color:#0D1B2A;line-height:1.15;margin:6px 0;">' + i.titulo + "</h1>" +
+              '<p style="color:#55636F;margin-bottom:14px;">' + i.bairro + " — " + i.cidade + "</p>" +
+              '<div class="card-feats" style="font-size:14px;"><span>' + i.quartos + ' dorms (' + i.suites + ' suíte)</span><span>' + i.banheiros + ' banh.</span><span>' + i.vagas + ' vagas</span><span>' + i.area + "</span></div>" +
+              '<p style="margin-top:16px;font-size:15px;">' + i.descricao + "</p>" +
+              '<ul class="det-bullets">' + i.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" +
+            "</div>" +
+            '<aside class="det-side">' +
+              '<div class="card-price">' + i.precoLabel + "<small>(" + i.precoNota + ")</small></div>" +
+              '<p style="font-size:13px;color:#55636F;margin:6px 0 14px;">Condomínio: ' + i.condominio + "</p>" +
+              '<a class="btn-wa" style="width:100%;" id="detWaBtn" href="' + track.buildWhatsAppUrl(i) + '" target="_blank" rel="noopener noreferrer">Tenho interesse no WhatsApp</a>' +
+              '<div class="broker-mini">' +
+                '<img src="' + window.STEPHANIE_CONFIG.retrato + '" alt="Stephanie Piva">' +
+                '<div><strong style="display:block;font-size:14px;color:#0D1B2A;">Stephanie Piva</strong><span style="font-size:12px;color:#55636F;">CRECI-SP 000000-F</span></div>' +
+              "</div>" +
+            "</aside>" +
+          "</div>";
+
+        document.getElementById("homeView").classList.add("hidden");
+        document.getElementById("detailView").classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        document.getElementById("detMainBtn").addEventListener("click", function () { abrirLightbox(i.fotos, idx); });
+        document.getElementById("detWaBtn").addEventListener("click", function () { track.registrarEvento("whatsapp_click", { imovel: i.ref, tela: "detalhe" }); });
+        el.querySelectorAll(".det-thumb").forEach(function (t) {
+          t.addEventListener("click", function () {
+            idx = Number(t.getAttribute("data-k"));
+            document.getElementById("detMainImg").src = i.fotos[idx].src;
+            document.getElementById("detLeg").textContent = i.fotos[idx].legenda + " (toque na foto para ampliar)";
+            el.querySelectorAll(".det-thumb").forEach(function (x, j) { x.setAttribute("aria-current", String(j === idx)); });
+          });
+        });
+      }
+
+      document.getElementById("btnVoltar").addEventListener("click", function () {
+        document.getElementById("detailView").classList.remove("active");
+        document.getElementById("homeView").classList.remove("hidden");
+      });
+      document.getElementById("navHomeLink").addEventListener("click", function () {
+        document.getElementById("detailView").classList.remove("active");
+        document.getElementById("homeView").classList.remove("hidden");
+      });
+
+      document.getElementById("formVender").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        track.registrarEvento("lead_vender", { nome: document.getElementById("vNome").value, tipo: document.getElementById("vTipo").value });
+        document.getElementById("okVender").classList.add("show");
+        this.reset();
+      });
+      document.getElementById("formComprar").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        track.registrarEvento("lead_comprar", { nome: document.getElementById("cNome").value, faixa: document.getElementById("cFaixa").value });
+        document.getElementById("okComprar").classList.add("show");
+        this.reset();
+      });
+
+      montarPastilhas();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
