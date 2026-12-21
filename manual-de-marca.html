@@ -10,14 +10,14 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg: #E1E0DC;
-      --surface: #ECEBE7;
-      --ink: #222422;
-      --muted: #525550;
-      --border: #C5C4BC;
-      --accent: #26342B;
-      --burgundy: #4E0F23;
-      --gold: #C0A870;
+      --bg: #D6D7D2;
+      --surface: #E3E4DF;
+      --ink: #1B1D1B;
+      --muted: #494D47;
+      --border: #B5B8B0;
+      --accent: #222422;
+      --burgundy: #521024;
+      --gold: #C6AF7A;
       --radius: 16px;
     }
     body {
@@ -212,8 +212,8 @@
           <span style="font-size:13px;color:#D2D3CE;">CRECI-SP 338552 · @stephaniepiva</span>
         </div>
       </div>
-      <h1>Manual de Marca — Versão 2.0 (Definida)</h1>
-      <p>Identidade consolidada para o Modelo 3B (App Vitrine Carrossel): Forest + Verde Musgo + Carvão com detalhes em Borgonha e toque Ouro, sobre fundos neutros confortáveis (sem branco nem creme).</p>
+      <h1>Manual de Marca — Versão 2.0 (Mineral Oficial)</h1>
+      <p>Identidade oficial travada em Mineral (#D6D7D2 / #E3E4DF): Carvão + Forest + Verde Musgo + detalhes em Borgonha (#521024) e toque Ouro Champagne (#C6AF7A).</p>
       <div class="meta-strip">
         <span><strong>Posicionamento:</strong> Próximo, consultivo e direto</span>
         <span><strong>Experiência:</strong> +10 anos em Araçatuba e região</span>
@@ -270,8 +270,8 @@
     </section>
 
     <section>
-      <h2 class="sec-title">3. Paleta Exclusiva e os 3 tons de fundo neutro (clique para copiar)</h2>
-      <p class="sec-sub">Forest + Verde Musgo + Carvão + Borgonha + Ouro sobre fundos neutros sem branco nem creme. Toque em "Testar no Modelo 3B" para comparar cada tom ao vivo.</p>
+      <h2 class="sec-title">3. Paleta Oficial Travada — Mineral (clique em uma cor para copiar)</h2>
+      <p class="sec-sub">Paleta escolhida pela Stephanie e pelo Felipe para o Modelo 3B (fundo neutro Mineral que não cansa a visão, sem branco nem creme). Abaixo também mantemos os tons auxiliares para referência.</p>
       <div class="grid-3" id="palettesGrid"></div>
     </section>
 
@@ -416,15 +416,17 @@ CRECI-SP 338552 · @stephaniepiva
       document.getElementById("logoCircle").innerHTML = logo({ primary: "#F7F4EE", accent: "#A38560", size: 68, radius: 34, bg: "#16302B" });
       document.getElementById("logoWatermark").innerHTML = logo({ primary: "#FFFFFF", accent: "#FFFFFF", size: 42, radius: 10 });
 
-      var paletas = (window.STEPHANIE_PALETAS || []).map(function (p) {
+      var paletas = (window.STEPHANIE_PALETAS || []).filter(function (p) { return p.id === "sp-mineral"; }).concat(
+        (window.STEPHANIE_PALETAS || []).filter(function (p) { return p.id !== "sp-mineral"; }).slice(0, 2)
+      ).map(function (p) {
         return {
-          titulo: p.nome,
+          titulo: p.id === "sp-mineral" ? "★ OFICIAL — Mineral Fechado" : p.nome,
           desc: p.desc,
           fundoPreview: p.vars["--surface"],
           corTitulo: p.vars["--petrol"],
           corBotao: p.vars["--wa"],
-          link: "opcao-3b-app-vitrine.html?paleta=" + p.id,
-          linkTxt: "Testar no Modelo 3B",
+          link: "opcao-3b-app-vitrine.html",
+          linkTxt: "Abrir Modelo 3B Mineral",
           cores: p.cores,
         };
       });
