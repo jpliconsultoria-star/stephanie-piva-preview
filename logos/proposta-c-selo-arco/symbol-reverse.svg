@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Selo Galeria SP</title>
+  <g id="symbol">
+    <path fill="#ECECE8" fill-rule="evenodd" d="M32 208 V116 A96 96 0 0 1 224 116 V208 Z M120 78 H85 A31 31.5 0 0 0 85 141 H89 A11 11.5 0 0 1 89 164 H54 V184 H89 A31 31.5 0 0 0 89 121 H85 A11 11.5 0 0 1 85 98 H120 Z M136 78 H156 A46 31.8 0 0 1 156 141.6 V184 H136 Z M156 98 A26 11.8 0 0 1 156 121.6 Z M128 40 L140 52 L128 64 L116 52 Z"/>
+    <path fill="#C6AF7A" d="M32 220 H224 V236 H32 Z"/>
+  </g>
+</svg>

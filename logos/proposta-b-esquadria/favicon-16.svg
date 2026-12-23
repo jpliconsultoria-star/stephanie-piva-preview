@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Esquadria &amp; Átrio favicon</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#222422"/>
+  <g transform="translate(25.6,25.6) scale(0.8)">
+  <g id="symbol-fav">
+    <path fill="#ECECE8" d="M22 174 V60 L60 22 H188 V62 H62 V174 Z"/>
+    <path fill="#B5C0AE" d="M234 82 V196 L196 234 H68 V194 H194 V82 Z"/>
+    <path fill="#C6AF7A" d="M84 174 V108 L108 84 H148 L172 108 V174 H148 V134 A20 20 0 0 0 108 134 V174 Z"/>
+  </g>
+  </g>
+</svg>

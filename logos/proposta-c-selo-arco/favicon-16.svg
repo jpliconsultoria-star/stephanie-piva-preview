@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Selo Galeria SP favicon</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#521024"/>
+  <g transform="translate(25.6,25.6) scale(0.8)">
+  <g id="symbol-fav">
+    <path fill="#ECECE8" fill-rule="evenodd" d="M26 206 V120 A102 102 0 0 1 230 120 V206 Z M118 76 H81 A33 32.125 0 0 0 81 140.25 H85 A10.5 9.625 0 0 1 85 159.5 H48 V182 H85 A33 32.125 0 0 0 85 117.75 H81 A10.5 9.625 0 0 1 81 98.5 H118 Z M132 76 H154.5 A53.5 31.8 0 0 1 154.5 139.6 V182 H132 Z M154.5 98.5 A31 9.3 0 0 1 154.5 117.1 Z"/>
+    <path fill="#C6AF7A" d="M26 218 H230 V240 H26 Z"/>
+  </g>
+  </g>
+</svg>

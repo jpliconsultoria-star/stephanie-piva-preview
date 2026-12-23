@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Curadoria SP favicon</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#26342B"/>
+  <g transform="translate(25.6,25.6) scale(0.8)">
+  <g id="symbol-fav">
+    <path fill="#ECECE8" fill-rule="evenodd" d="M90 42 H126 V66 H90 A25 25 0 0 0 90 116 H86 A49 49 0 0 1 86 214 H50 V190 H86 A25 25 0 0 0 86 140 H90 A49 49 0 0 1 90 42 Z M146 42 H170 A47 47 0 0 1 170 136 V214 H146 Z M170 66 A23 23 0 0 1 170 112 Z"/>
+    <path fill="#C6AF7A" d="M20 94 V32 L32 20 H94 V38 H38 V94 Z M236 162 V224 L224 236 H162 V218 H218 V162 Z"/>
+  </g>
+  </g>
+</svg>

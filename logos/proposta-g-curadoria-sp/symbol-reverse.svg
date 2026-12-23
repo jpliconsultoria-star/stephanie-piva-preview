@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Curadoria SP</title>
+  <g id="symbol">
+    <path fill="#ECECE8" fill-rule="evenodd" d="M92 46 H128 V62 H92 A29 29 0 0 0 92 120 H88 A45 45 0 0 1 88 210 H52 V194 H88 A29 29 0 0 0 88 136 H92 A45 45 0 0 1 92 46 Z M144 46 H160 A46 46 0 0 1 160 138 V210 H144 Z M160 62 A30 30 0 0 1 160 122 Z"/>
+    <path fill="#C6AF7A" d="M24 86 V34 L34 24 H86 V38 H38 V86 Z M232 170 V222 L222 232 H170 V218 H218 V170 Z"/>
+  </g>
+</svg>

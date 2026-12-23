@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Esquadria &amp; Átrio</title>
+  <g id="symbol">
+    <path fill="#111111" d="M28 176 V64 L64 28 H184 V62 H62 V176 Z"/>
+    <path fill="#111111" d="M228 80 V192 L192 228 H72 V194 H194 V80 Z"/>
+    <path fill="#111111" d="M84 172 V106 L106 84 H150 L172 106 V172 H146 V134 A18 18 0 0 0 110 134 V172 Z"/>
+  </g>
+</svg>
