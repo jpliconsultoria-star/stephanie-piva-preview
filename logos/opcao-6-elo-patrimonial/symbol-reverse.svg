@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Elo Patrimonial</title>
+  <g id="symbol">
+    <path fill="#ECECE8" d="M128 28 L212 112 L194 130 L128 64 L84 108 L66 90 Z"/>
+    <path fill="#B5C0AE" d="M128 228 L44 144 L62 126 L128 192 L172 148 L190 166 Z"/>
+    <path fill="#C6AF7A" d="M128 96 L160 128 L128 160 L96 128 Z"/>
+  </g>
+</svg>

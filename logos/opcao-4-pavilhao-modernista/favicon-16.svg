@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Pavilhão Contemporâneo favicon</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#222422"/>
+  <g transform="translate(25.6,25.6) scale(0.8)">
+  <g id="symbol-fav">
+    <path fill="#ECECE8" d="M24 186 V36 H232 V70 H68 V186 Z"/>
+    <path fill="#C6AF7A" d="M148 88 H218 V186 H148 Z"/>
+    <path fill="#B5C0AE" d="M24 204 H232 V226 H24 Z"/>
+  </g>
+  </g>
+</svg>

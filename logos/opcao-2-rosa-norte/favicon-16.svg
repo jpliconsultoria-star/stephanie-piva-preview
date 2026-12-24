@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Rosa Norte favicon</title>
+  <rect x="0" y="0" width="256" height="256" rx="128" fill="#521024"/>
+  <g transform="translate(25.6,25.6) scale(0.8)">
+  <g id="symbol-fav">
+    <path fill="#ECECE8" fill-rule="evenodd" d="M128 20 A108 108 0 0 0 236 128 A108 108 0 0 0 128 236 A108 108 0 0 0 20 128 A108 108 0 0 0 128 20 Z M128 106 A22 22 0 1 0 128 150 A22 22 0 1 0 128 106 Z"/>
+    <path fill="#C6AF7A" d="M217.88 171.84 A100 100 0 0 1 171.84 217.88 L163.95 201.70 A82 82 0 0 0 201.70 163.95 Z M84.16 217.88 A100 100 0 0 1 38.12 171.84 L54.30 163.95 A82 82 0 0 0 92.05 201.70 Z M38.12 84.16 A100 100 0 0 1 84.16 38.12 L92.05 54.30 A82 82 0 0 0 54.30 92.05 Z M171.84 38.12 A100 100 0 0 1 217.88 84.16 L201.70 92.05 A82 82 0 0 0 163.95 54.30 Z"/>
+  </g>
+  </g>
+</svg>

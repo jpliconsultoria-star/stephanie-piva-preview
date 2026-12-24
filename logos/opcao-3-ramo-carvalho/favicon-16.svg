@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Ramo Carvalho favicon</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#26342B"/>
+  <g transform="translate(25.6,25.6) scale(0.8)">
+  <g id="symbol-fav">
+    <path fill="#ECECE8" fill-rule="evenodd" d="M128 18 A100 100 0 0 0 128 208 A100 100 0 0 0 128 18 Z M120 64 H136 V130 L172 94 L182 104 L136 150 V188 H120 V150 L74 104 L84 94 L120 130 Z"/>
+    <path fill="#C6AF7A" d="M80 220 H176 V238 H80 Z"/>
+  </g>
+  </g>
+</svg>

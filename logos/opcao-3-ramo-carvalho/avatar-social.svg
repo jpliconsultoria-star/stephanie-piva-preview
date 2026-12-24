@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Ramo Carvalho avatar</title>
+  <rect x="0" y="0" width="256" height="256" fill="#26342B"/>
+  <g transform="translate(38.4,38.4) scale(0.7)">
+  <g id="symbol">
+    <path fill="#ECECE8" fill-rule="evenodd" d="M128 20.55 A96 96 0 0 0 128 207.45 A96 96 0 0 0 128 20.55 Z M122 66 H134 V110 L160 84 L168 92 L134 126 V154 L170 118 L178 126 L134 170 V188 H122 V170 L78 126 L86 118 L122 154 V126 L88 92 L96 84 L122 110 Z"/>
+    <path fill="#C6AF7A" d="M84 220 H172 V236 H84 Z"/>
+  </g>
+  </g>
+</svg>

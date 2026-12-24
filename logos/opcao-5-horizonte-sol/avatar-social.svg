@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Horizonte &amp; Sol avatar</title>
+  <rect x="0" y="0" width="256" height="256" fill="#26342B"/>
+  <g transform="translate(38.4,38.4) scale(0.7)">
+  <g id="symbol">
+    <path fill="#ECECE8" d="M32 150 V122 A96 96 0 0 1 224 122 V150 H202 V122 A74 74 0 0 0 54 122 V150 Z M36 168 H220 A10 10 0 0 1 220 188 H36 A10 10 0 0 1 36 168 Z"/>
+    <path fill="#C6AF7A" d="M82 150 A46 46 0 0 1 174 150 Z"/>
+    <path fill="#B5C0AE" d="M72 204 H184 A10 10 0 0 1 184 224 H72 A10 10 0 0 1 72 204 Z"/>
+  </g>
+  </g>
+</svg>

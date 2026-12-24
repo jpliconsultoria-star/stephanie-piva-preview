@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Pavilhão Contemporâneo avatar</title>
+  <rect x="0" y="0" width="256" height="256" fill="#26342B"/>
+  <g transform="translate(38.4,38.4) scale(0.7)">
+  <g id="symbol">
+    <path fill="#ECECE8" d="M28 184 V38 H228 V68 H68 V184 Z"/>
+    <path fill="#C6AF7A" d="M144 86 H170 V184 H144 Z M186 86 H212 V184 H186 Z"/>
+    <path fill="#B5C0AE" d="M28 200 H228 V218 H28 Z"/>
+  </g>
+  </g>
+</svg>

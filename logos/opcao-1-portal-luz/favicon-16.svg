@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Portal de Luz favicon</title>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="#26342B"/>
+  <g transform="translate(25.6,25.6) scale(0.8)">
+  <g id="symbol-fav">
+    <path fill="#ECECE8" d="M28 206 V114 A100 100 0 0 1 228 114 V206 H200 V114 A72 72 0 0 0 56 114 V206 Z"/>
+    <path fill="#C6AF7A" d="M74 206 V114 A54 54 0 0 1 182 114 V206 H156 V114 A28 28 0 0 0 100 114 V206 Z"/>
+    <path fill="#ECECE8" d="M28 220 H228 V240 H28 Z"/>
+  </g>
+  </g>
+</svg>
