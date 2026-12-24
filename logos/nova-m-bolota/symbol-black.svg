@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Bolota</title>
+  <g id="symbol">
+    <path fill="#111111" fill-rule="evenodd" d="M64 128 H192 V152 A64 80 0 0 1 64 152 Z"/>
+    <path fill="#111111" fill-rule="evenodd" d="M52 112 A76 76 0 0 1 120 36.4 V16 H136 V36.4 A76 76 0 0 1 204 112 Z"/>
+  </g>
+</svg>

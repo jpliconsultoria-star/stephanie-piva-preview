@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Balanço</title>
+  <g id="symbol">
+    <path fill="#26342B" fill-rule="evenodd" d="M24 56 H232 V84 H52 V184 H24 Z"/>
+    <path fill="#26342B" fill-rule="evenodd" d="M24 200 H232 V216 H24 Z"/>
+    <path fill="#521024" fill-rule="evenodd" d="M68 100 H152 V184 H68 Z"/>
+  </g>
+</svg>

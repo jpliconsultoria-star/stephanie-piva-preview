@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Porta Entreaberta</title>
+  <g id="symbol">
+    <path fill="#26342B" fill-rule="evenodd" d="M56 32 H200 V224 H180 V52 H76 V224 H56 Z"/>
+    <path fill="#521024" fill-rule="evenodd" d="M76 52 L144 84 V192 L76 224 Z M120 126 V150 H132 V126 Z"/>
+  </g>
+</svg>

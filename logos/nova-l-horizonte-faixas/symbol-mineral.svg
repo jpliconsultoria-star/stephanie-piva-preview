@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Horizonte em Faixas</title>
+  <g id="symbol">
+    <path fill="#26342B" fill-rule="evenodd" d="M32 128 A96 96 0 0 1 224 128 Z"/>
+    <path fill="#26342B" fill-rule="evenodd" d="M56.4 192 A96 96 0 0 0 199.6 192 Z"/>
+    <path fill="#521024" fill-rule="evenodd" d="M33.3 144 A96 96 0 0 0 44.9 176 H211.1 A96 96 0 0 0 222.7 144 Z"/>
+  </g>
+</svg>

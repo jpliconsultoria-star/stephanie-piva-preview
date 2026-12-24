@@ -272,7 +272,7 @@
 <body>
   <div class="top-bar">
     <div class="top-inner">
-      <div class="top-title">Stephanie Piva — 13 Propostas <span>Mineral Oficial</span></div>
+      <div class="top-title">Stephanie Piva — 22 Propostas <span>Mineral Oficial</span></div>
       <div class="switcher" role="group" aria-label="Testar opção no topo do site">
         <button type="button" class="sw-btn active" data-pick="1" title="Opção 1 · Portal de Luz">1</button>
         <button type="button" class="sw-btn" data-pick="2" title="Opção 2 · Rosa Norte">2</button>
@@ -288,14 +288,24 @@
         <button type="button" class="sw-btn" data-pick="e" title="Proposta E · Galeria Vazada Optima">E</button>
         <button type="button" class="sw-btn" data-pick="f" title="Proposta F · Medalhão Solar SP">F</button>
         <button type="button" class="sw-btn" data-pick="g" title="Proposta G · Curadoria SP">G</button>
+        <span class="sw-sep" aria-hidden="true"></span>
+        <button type="button" class="sw-btn" data-pick="h" title="Proposta H · Monograma na Moldura">H</button>
+        <button type="button" class="sw-btn" data-pick="i" title="Proposta I · Caminho em S">I</button>
+        <button type="button" class="sw-btn" data-pick="j" title="Proposta J · Par Invertido">J</button>
+        <button type="button" class="sw-btn" data-pick="k" title="Proposta K · Porta Entreaberta">K</button>
+        <button type="button" class="sw-btn" data-pick="l" title="Proposta L · Horizonte em Faixas">L</button>
+        <button type="button" class="sw-btn" data-pick="m" title="Proposta M · Bolota">M</button>
+        <button type="button" class="sw-btn" data-pick="n" title="Proposta N · Arcada">N</button>
+        <button type="button" class="sw-btn" data-pick="o" title="Proposta O · Balanço">O</button>
+        <button type="button" class="sw-btn" data-pick="p" title="Proposta P · Quadra">P</button>
       </div>
     </div>
   </div>
 
   <main class="wrap">
     <header class="intro">
-      <h1>13 propostas de logotipo, ícone e marca d'água</h1>
-      <p>Todas reunidas no mesmo lugar: <strong>6 opções sem "SP" (1 a 6)</strong> e <strong>7 opções com "SP" (A a G)</strong> — em <strong>vetor SVG puro</strong> na paleta oficial Mineral de <strong>Stephanie Piva de Carvalho · CRECI-SP 338552</strong>. Toque nos números ou letras lá em cima para testar cada uma ao vivo no cabeçalho e na aba do navegador.</p>
+      <h1>22 propostas de logotipo, ícone e marca d'água</h1>
+      <p>Todas reunidas no mesmo lugar: <strong>6 opções sem "SP" (1 a 6)</strong> e <strong>7 opções com "SP" (A a G)</strong> e <strong>9 novas (H a P)</strong> — em <strong>vetor SVG puro</strong> na paleta oficial Mineral de <strong>Stephanie Piva de Carvalho · CRECI-SP 338552</strong>. Toque nos números ou letras lá em cima para testar cada uma ao vivo no cabeçalho e na aba do navegador.</p>
       <div class="palette-strip">
         <span class="chip"><i style="background:#D6D7D2"></i>Mineral #D6D7D2</span>
         <span class="chip"><i style="background:#E3E4DF"></i>Superfície #E3E4DF</span>
@@ -352,9 +362,17 @@
 
     <section class="cards-3" id="gridSp"></section>
 
+    <!-- Grade 9 novas opções -->
+    <div class="sec-head">
+      <h2>3. Novas opções (H a P) <span class="sec-pill" style="background:var(--forest);">24/12</span></h2>
+      <p>Três mantêm letras como o manual pede (<strong>H, I e J</strong>, incluindo o par de letras invertidas) e seis saem dele sem letra nenhuma (<strong>K a P</strong>), com formas uniformes e formas tortas tiradas de imóvel, terreno e do sobrenome. Recomendadas para ícone de 16 px e marca d'água: <strong>M · Bolota</strong> e <strong>L · Horizonte em Faixas</strong>.</p>
+    </div>
+
+    <section class="cards-3" id="gridNovas"></section>
+
     <!-- Marcas d'água -->
     <div class="sec-head">
-      <h2>3. Marca d'água SVG aplicada em fotos reais (Todas as 13 opções)</h2>
+      <h2>4. Marca d'água SVG aplicada em fotos reais (Todas as 22 opções)</h2>
       <p>Padrão automático em 2 camadas (sombra preta discreta + silhueta branca vazada no canto inferior direito). Ajuste a opacidade para testar.</p>
     </div>
 
@@ -486,7 +504,73 @@
         }
       ];
 
-      var ALL_OPTIONS = NON_SP.concat(WITH_SP);
+      var NOVAS = [
+        {
+          id: "h", code: "Proposta H", groupLabel: "Com letras", tag: "Manual atual", featured: false,
+          dir: "logos/nova-h-monograma-moldura", title: "Monograma na Moldura",
+          type: "Monograma · o que o manual descreve hoje",
+          why: "As iniciais desenhadas em arcos e hastes de mesma espessura dentro de uma moldura quadrada: é o símbolo do manual v2.0, finalmente construído, sem o traço de telhado.",
+          risk: "Em 16 px as duas letras se fecham num borrão; exige uma versão reduzida só com a moldura e uma letra, e continua sendo confundido com a sigla do estado."
+        },
+        {
+          id: "i", code: "Proposta I", groupLabel: "Com letras", tag: "Ótima p/ 16 px", featured: false,
+          dir: "logos/nova-i-caminho-s", title: "Caminho em S",
+          type: "Letra-forma · uma letra só",
+          why: "Uma faixa contínua que faz duas curvas, como a rua que leva até a casa: o S de Stephanie desenhado como percurso.",
+          risk: "É uma letra isolada: muito legível, mas não fala de imóvel e se parece com outras marcas que usam um S geométrico."
+        },
+        {
+          id: "j", code: "Proposta J", groupLabel: "Com letras", tag: "Letras invertidas", featured: false,
+          dir: "logos/nova-j-par-invertido", title: "Par Invertido",
+          type: "Letras invertidas · P + P de ponta-cabeça",
+          why: "O P de Piva e o mesmo P girado de ponta-cabeça se encaixam como dois cômodos de uma planta: quem procura e quem entrega, no mesmo desenho.",
+          risk: "Pode ser lido como as letras P e d; e os miolos das letras fecham em 16 px, pedindo um corte simplificado para o ícone."
+        },
+        {
+          id: "k", code: "Proposta K", groupLabel: "Sem letras", tag: "Acolhedora", featured: false,
+          dir: "logos/nova-k-porta-entreaberta", title: "Porta Entreaberta",
+          type: "Pictórico · acolhimento",
+          why: "O batente fixo e a folha da porta já aberta em perspectiva: o momento em que a cliente entra no imóvel certo.",
+          risk: "Porta é um símbolo conhecido do setor; a diferença está na folha em cor de detalhe, que some na versão de 1 cor."
+        },
+        {
+          id: "l", code: "Proposta L", groupLabel: "Sem letras", tag: "Recomendada", featured: true,
+          dir: "logos/nova-l-horizonte-faixas", title: "Horizonte em Faixas",
+          type: "Abstrato · rancho, praia e campo",
+          why: "Um círculo cortado por faixas horizontais que afinam: o sol sobre a água do rancho e a linha do campo, num selo só.",
+          risk: "Sol com faixas é um desenho muito usado em turismo e energia; funciona pela execução, não pela originalidade."
+        },
+        {
+          id: "m", code: "Proposta M", groupLabel: "Sem letras", tag: "Recomendada", featured: true,
+          dir: "logos/nova-m-bolota", title: "Bolota",
+          type: "Orgânico · sobrenome de Carvalho",
+          why: "A semente do carvalho em duas peças, capa e fruto: o sobrenome vira símbolo de patrimônio que começa pequeno e cresce.",
+          risk: "Não diz 'imóvel' sozinho; depende da assinatura ao lado e pode lembrar cogumelo ou lâmpada se a capa ficar alta demais."
+        },
+        {
+          id: "n", code: "Proposta N", groupLabel: "Sem letras", tag: "Uniforme", featured: false,
+          dir: "logos/nova-n-arcada", title: "Arcada",
+          type: "Arquitetônico uniforme · varanda de três arcos",
+          why: "Três arcos iguais sob uma mesma viga, sobre a linha do chão: a varanda da casa de rancho e de chácara, em ritmo calmo.",
+          risk: "Os pilares ficam com cerca de 1 pixel em 16 px; funciona, mas é a que mais depende de uma tela boa, e pode lembrar um pente ou uma ponte."
+        },
+        {
+          id: "o", code: "Proposta O", groupLabel: "Sem letras", tag: "Disforme", featured: false,
+          dir: "logos/nova-o-balanco", title: "Balanço",
+          type: "Arquitetônico disforme · laje em balanço",
+          why: "Uma laje longa presa a uma única parede, com o volume recuado embaixo e a linha do terreno: a casa moderna em quatro peças.",
+          risk: "É a mais assimétrica: no avatar redondo sobra vazio à direita, e fala mais com casa de alto padrão do que com terreno ou rancho."
+        },
+        {
+          id: "p", code: "Proposta P", groupLabel: "Sem letras", tag: "Disforme", featured: false,
+          dir: "logos/nova-p-quadra", title: "Quadra",
+          type: "Abstrato disforme · curadoria de lotes",
+          why: "Uma quadra vista de cima, com cinco lotes tortos como são na vida real e um deles destacado: o escolhido pela curadoria.",
+          risk: "O destaque de um lote só existe em duas cores; em 1 cor vira um mosaico e perde metade da ideia."
+        }
+      ];
+
+      var ALL_OPTIONS = NON_SP.concat(WITH_SP).concat(NOVAS);
 
       function renderCard(p) {
         var displayId = p.id.toUpperCase();
@@ -521,6 +605,7 @@
 
       document.getElementById("gridNonSp").innerHTML = NON_SP.map(renderCard).join("");
       document.getElementById("gridSp").innerHTML = WITH_SP.map(renderCard).join("");
+      document.getElementById("gridNovas").innerHTML = NOVAS.map(renderCard).join("");
 
       function renderWm(photoSrc) {
         var op = (Number(document.getElementById("wmOpacity").value) / 100).toFixed(2);

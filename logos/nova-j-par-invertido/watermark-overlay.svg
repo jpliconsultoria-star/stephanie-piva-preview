@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Par Invertido marca d&#x27;água 2 camadas</title>
+  <g transform="translate(5,6) scale(1)">
+  <g id="symbol">
+    <path fill="#111111" fill-opacity="0.38" fill-rule="evenodd" d="M44 32 H114 A42 42 0 0 1 114 116 H72 V224 H44 Z M72 60 H114 A14 14 0 0 1 114 88 H72 Z"/>
+    <path fill="#111111" fill-opacity="0.38" fill-rule="evenodd" d="M212 224 H142 A42 42 0 0 1 142 140 H184 V32 H212 Z M184 196 H142 A14 14 0 0 1 142 168 H184 Z"/>
+  </g>
+  </g>
+  <g id="symbol">
+    <path fill="#FFFFFF" fill-opacity="0.62" fill-rule="evenodd" d="M44 32 H114 A42 42 0 0 1 114 116 H72 V224 H44 Z M72 60 H114 A14 14 0 0 1 114 88 H72 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.62" fill-rule="evenodd" d="M212 224 H142 A42 42 0 0 1 142 140 H184 V32 H212 Z M184 196 H142 A14 14 0 0 1 142 168 H184 Z"/>
+  </g>
+</svg>

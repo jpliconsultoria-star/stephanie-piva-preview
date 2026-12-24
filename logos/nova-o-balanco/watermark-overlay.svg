@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">Balanço marca d&#x27;água 2 camadas</title>
+  <g transform="translate(5,6) scale(1)">
+  <g id="symbol">
+    <path fill="#111111" fill-opacity="0.38" fill-rule="evenodd" d="M24 56 H232 V84 H52 V184 H24 Z"/>
+    <path fill="#111111" fill-opacity="0.38" fill-rule="evenodd" d="M24 200 H232 V216 H24 Z"/>
+    <path fill="#111111" fill-opacity="0.38" fill-rule="evenodd" d="M68 100 H152 V184 H68 Z"/>
+  </g>
+  </g>
+  <g id="symbol">
+    <path fill="#FFFFFF" fill-opacity="0.62" fill-rule="evenodd" d="M24 56 H232 V84 H52 V184 H24 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.62" fill-rule="evenodd" d="M24 200 H232 V216 H24 Z"/>
+    <path fill="#FFFFFF" fill-opacity="0.62" fill-rule="evenodd" d="M68 100 H152 V184 H68 Z"/>
+  </g>
+</svg>
