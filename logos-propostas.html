@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>6 Propostas Sem "SP" — Logotipo, Ícone &amp; Marca d'água | Stephanie Piva</title>
+  <title>13 Propostas (6 Sem "SP" + 7 Com "SP") — Logotipo, Ícone &amp; Marca d'água | Stephanie Piva</title>
   <link id="dynFavicon" rel="icon" type="image/svg+xml" href="logos/opcao-1-portal-luz/favicon-16.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,11 @@
     .sw-btn {
       border: 0; background: transparent; color: var(--on-dark-muted);
       font: 700 12px 'Plus Jakarta Sans', sans-serif;
-      padding: 6px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    }
+    .sw-sep {
+      width: 1px; align-self: stretch; margin: 4px 3px;
+      background: rgba(198,175,122,0.35);
     }
     .sw-btn.active { background: var(--burgundy); color: #F4F3EE; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
 
@@ -242,28 +246,6 @@
       filter: drop-shadow(0 2px 5px rgba(0,0,0,0.55));
     }
 
-    details.history-box {
-      margin-top: 34px; background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    details.history-box summary {
-      cursor: pointer; font: 700 14px 'Plus Jakarta Sans', sans-serif;
-      color: var(--charcoal); list-style: none;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    details.history-box summary::after { content: "▾"; font-size: 15px; color: var(--muted); }
-    details.history-box[open] summary::after { content: "▴"; }
-    .old-grid {
-      margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px;
-    }
-    .old-mini {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
-    }
-    .old-mini img { width: 64px; height: 64px; }
-    .old-mini span { font-size: 11.5px; font-weight: 700; color: var(--charcoal); }
-
     .next-box {
       margin-top: 28px; background: var(--forest); color: var(--on-dark);
       border-radius: var(--radius); padding: 20px 22px;
@@ -290,22 +272,30 @@
 <body>
   <div class="top-bar">
     <div class="top-inner">
-      <div class="top-title">Stephanie Piva — 6 Propostas Sem "SP" <span>Mineral Oficial</span></div>
+      <div class="top-title">Stephanie Piva — 13 Propostas <span>Mineral Oficial</span></div>
       <div class="switcher" role="group" aria-label="Testar opção no topo do site">
-        <button type="button" class="sw-btn active" data-pick="1">1</button>
-        <button type="button" class="sw-btn" data-pick="2">2</button>
-        <button type="button" class="sw-btn" data-pick="3">3</button>
-        <button type="button" class="sw-btn" data-pick="4">4</button>
-        <button type="button" class="sw-btn" data-pick="5">5</button>
-        <button type="button" class="sw-btn" data-pick="6">6</button>
+        <button type="button" class="sw-btn active" data-pick="1" title="Opção 1 · Portal de Luz">1</button>
+        <button type="button" class="sw-btn" data-pick="2" title="Opção 2 · Rosa Norte">2</button>
+        <button type="button" class="sw-btn" data-pick="3" title="Opção 3 · Ramo Carvalho">3</button>
+        <button type="button" class="sw-btn" data-pick="4" title="Opção 4 · Pavilhão Contemporâneo">4</button>
+        <button type="button" class="sw-btn" data-pick="5" title="Opção 5 · Horizonte &amp; Sol">5</button>
+        <button type="button" class="sw-btn" data-pick="6" title="Opção 6 · Elo Patrimonial">6</button>
+        <span class="sw-sep" aria-hidden="true"></span>
+        <button type="button" class="sw-btn" data-pick="a" title="Proposta A · Portal SP">A</button>
+        <button type="button" class="sw-btn" data-pick="b" title="Proposta B · Esquadria &amp; Átrio">B</button>
+        <button type="button" class="sw-btn" data-pick="c" title="Proposta C · Selo Galeria SP">C</button>
+        <button type="button" class="sw-btn" data-pick="d" title="Proposta D · Editorial Esmeralda SP">D</button>
+        <button type="button" class="sw-btn" data-pick="e" title="Proposta E · Galeria Vazada Optima">E</button>
+        <button type="button" class="sw-btn" data-pick="f" title="Proposta F · Medalhão Solar SP">F</button>
+        <button type="button" class="sw-btn" data-pick="g" title="Proposta G · Curadoria SP">G</button>
       </div>
     </div>
   </div>
 
   <main class="wrap">
     <header class="intro">
-      <h1>6 propostas de símbolo, ícone e marca d'água sem "SP"</h1>
-      <p>Criadas para evitar a confusão com a sigla do estado (SP) e sem o clichê da casinha com telhado triangular. Todas em <strong>vetor SVG puro</strong> (nota 100/100) na paleta oficial Mineral de <strong>Stephanie Piva de Carvalho · CRECI-SP 338552</strong>. Toque nos números lá em cima para testar cada uma ao vivo no cabeçalho e na aba do navegador.</p>
+      <h1>13 propostas de logotipo, ícone e marca d'água</h1>
+      <p>Todas reunidas no mesmo lugar: <strong>6 opções sem "SP" (1 a 6)</strong> e <strong>7 opções com "SP" (A a G)</strong> — em <strong>vetor SVG puro</strong> na paleta oficial Mineral de <strong>Stephanie Piva de Carvalho · CRECI-SP 338552</strong>. Toque nos números ou letras lá em cima para testar cada uma ao vivo no cabeçalho e na aba do navegador.</p>
       <div class="palette-strip">
         <span class="chip"><i style="background:#D6D7D2"></i>Mineral #D6D7D2</span>
         <span class="chip"><i style="background:#E3E4DF"></i>Superfície #E3E4DF</span>
@@ -348,15 +338,23 @@
 
     <!-- Grade 6 opções sem SP -->
     <div class="sec-head">
-      <h2>1. Comparativo das 6 opções sem iniciais "SP" <span class="sec-pill">100/100 VETOR</span></h2>
+      <h2>1. Opções sem iniciais "SP" (1 a 6) <span class="sec-pill">100/100 VETOR</span></h2>
       <p>Cada símbolo parte de um conceito diferente: arquitetura, orientação, sobrenome <em>de Carvalho</em>, modernismo, horizonte solar e segurança patrimonial.</p>
     </div>
 
     <section class="cards-3" id="gridNonSp"></section>
 
+    <!-- Grade 7 opções com SP -->
+    <div class="sec-head">
+      <h2>2. Opções com iniciais "SP" (A a G) <span class="sec-pill" style="background:var(--forest);">CLÁSSICAS &amp; MODERNAS</span></h2>
+      <p>As 7 propostas completas com monograma <strong>SP</strong>: leves/editoriais/circulares (D, E, F e G) e estruturais/encorpadas (A, B e C).</p>
+    </div>
+
+    <section class="cards-3" id="gridSp"></section>
+
     <!-- Marcas d'água -->
     <div class="sec-head">
-      <h2>2. Marca d'água SVG aplicada em fotos reais (Opções 1 a 6)</h2>
+      <h2>3. Marca d'água SVG aplicada em fotos reais (Todas as 13 opções)</h2>
       <p>Padrão automático em 2 camadas (sombra preta discreta + silhueta branca vazada no canto inferior direito). Ajuste a opacidade para testar.</p>
     </div>
 
@@ -377,17 +375,11 @@
 
     <section class="wm-grid" id="wmGrid"></section>
 
-    <!-- Histórico recolhido -->
-    <details class="history-box">
-      <summary>Ver opções anteriores com iniciais "SP" (A a G — apenas referência)</summary>
-      <div class="old-grid" id="oldGrid"></div>
-    </details>
-
     <div class="next-box">
       <h3>Como escolher</h3>
-      <p>Toque em <strong>"Escolher esta"</strong> no cartão favorito (já copia a mensagem pronta para enviar no WhatsApp) — ou me diga se quer combinar o símbolo de uma com o estilo de letra de outra (ex.: <em>"símbolo 3 com a fonte da 1"</em>). Assim que aprovarem, gero o pacote final completo e atualizo o site e o Manual de Marca.</p>
+      <p>Toque em <strong>"Escolher esta"</strong> no cartão favorito (já copia a mensagem pronta para enviar no WhatsApp) — ou me diga se quer combinar o símbolo de uma com o estilo de letra de outra (ex.: <em>"símbolo 3 com a fonte da D"</em>). Assim que aprovarem, gero o pacote final completo e atualizo o site e o Manual de Marca.</p>
       <div class="next-links">
-        <a href="logos/preview-test-sheet.html">Folha técnica de escala (1–6)</a>
+        <a href="logos/preview-test-sheet.html">Folha técnica de escala (todas as 13)</a>
         <a href="opcao-3b-app-vitrine.html">Ver site Modelo 3B Mineral</a>
       </div>
     </div>
@@ -397,44 +389,44 @@
 
   <script>
     (function () {
-      var OPTIONS = [
+      var NON_SP = [
         {
-          id: "1", tag: "Arquitetônica", featured: true,
+          id: "1", code: "Opção 1", groupLabel: "Sem SP", tag: "Arquitetônica", featured: true,
           dir: "logos/opcao-1-portal-luz", title: "Portal de Luz",
           type: "Duplo arco arquitetônico em profundidade",
           why: "Galeria iluminada e passagem segura para o novo imóvel. Fica sofisticadíssima em 16 px, no cabeçalho e como marca d'água.",
           risk: "Símbolo puro: ganha reconhecimento conforme aparece junto ao nome."
         },
         {
-          id: "2", tag: "Orientação & Luxo", featured: true,
+          id: "2", code: "Opção 2", groupLabel: "Sem SP", tag: "Orientação & Luxo", featured: true,
           dir: "logos/opcao-2-rosa-norte", title: "Rosa Norte",
           type: "Estrela cardeal em órbita",
           why: "Simboliza norte certo e curadoria precisa para morar ou investir. Brilha no avatar redondo do WhatsApp e Instagram.",
           risk: "Traço mais simbólico/joalheria do que literalmente imobiliário."
         },
         {
-          id: "3", tag: "Assinatura Autoral", featured: true,
+          id: "3", code: "Opção 3", groupLabel: "Sem SP", tag: "Assinatura Autoral", featured: true,
           dir: "logos/opcao-3-ramo-carvalho", title: "Ramo Carvalho",
           type: "Folha arquitetônica ('de Carvalho')",
           why: "História pessoal única: liga ao sobrenome Stephanie Piva de Carvalho (raízes firmes, abrigo e patrimônio) no verde Forest.",
           risk: "Os veios internos são simplificados no favicon 16 px para manter nitidez."
         },
         {
-          id: "4", tag: "Moderno", featured: false,
+          id: "4", code: "Opção 4", groupLabel: "Sem SP", tag: "Moderno", featured: false,
           dir: "logos/opcao-4-pavilhao-modernista", title: "Pavilhão Contemporâneo",
           type: "Laje em balanço, brises e horizonte",
           why: "Linguagem de arquitetura residencial contemporânea, sem o clichê da casinha triangular. Muito forte em placas e favicons.",
           risk: "Visual mais racional e geométrico do que acolhedor."
         },
         {
-          id: "5", tag: "Solar & Acolhedora", featured: false,
+          id: "5", code: "Opção 5", groupLabel: "Sem SP", tag: "Solar & Acolhedora", featured: false,
           dir: "logos/opcao-5-horizonte-sol", title: "Horizonte & Sol",
           type: "Sol sob arco acima de faixas de horizonte",
           why: "Une o lar urbano a condomínios, ranchos e praia — leve, acolhedora e super agradável em fotos de imóveis.",
           risk: "Ar um pouco mais solar/lazer se não vier junto à tipografia elegante."
         },
         {
-          id: "6", tag: "Segurança", featured: false,
+          id: "6", code: "Opção 6", groupLabel: "Sem SP", tag: "Segurança", featured: false,
           dir: "logos/opcao-6-elo-patrimonial", title: "Elo Patrimonial",
           type: "Diamante arquitetônico entrelaçado a 45°",
           why: "Traduz encontro, confiança e proteção patrimonial entre cliente e imóvel. Simetria impecável como selo e marca d'água.",
@@ -442,21 +434,67 @@
         }
       ];
 
-      var OLD_SP = [
-        { label: "A · Portal SP", dir: "logos/proposta-a-portal-sp" },
-        { label: "B · Esquadria", dir: "logos/proposta-b-esquadria" },
-        { label: "C · Selo Galeria", dir: "logos/proposta-c-selo-arco" },
-        { label: "D · Editorial", dir: "logos/proposta-d-editorial-sp" },
-        { label: "E · Galeria Vazada", dir: "logos/proposta-e-galeria-vazada" },
-        { label: "F · Medalhão", dir: "logos/proposta-f-medalhao-circular" },
-        { label: "G · Curadoria", dir: "logos/proposta-g-curadoria-sp" }
+      var WITH_SP = [
+        {
+          id: "a", code: "Proposta A", groupLabel: "Com SP", tag: "Ótima p/ 16 px", featured: false,
+          dir: "logos/proposta-a-portal-sp", title: "Portal SP",
+          type: "Monograma encorpado com portal em arco",
+          why: "Leitura instantânea mesmo em 16 px, super leve no celular e identidade muito própria com o portal sob o P.",
+          risk: "Visual mais direto/moderno do que clássico."
+        },
+        {
+          id: "b", code: "Proposta B", groupLabel: "Com SP", tag: "Arquitetônica", featured: false,
+          dir: "logos/proposta-b-esquadria", title: "Esquadria & Átrio",
+          type: "Símbolo abstrato com pórtico central",
+          why: "Forte presença em placas e alto padrão, combinada com tipografia serifada editorial.",
+          risk: "Não mostra as letras SP explicitamente, exigindo mais repetição para memorizar."
+        },
+        {
+          id: "c", code: "Proposta C", groupLabel: "Com SP", tag: "Tradicional", featured: false,
+          dir: "logos/proposta-c-selo-arco", title: "Selo Galeria SP",
+          type: "Brasão em arco romano fechado + soleira",
+          why: "Passa autoridade e tradição (+10 anos de curadoria). Protege bem o contraste em qualquer foto.",
+          risk: "Ocupa mais peso visual sobre áreas delicadas da foto."
+        },
+        {
+          id: "d", code: "Proposta D", groupLabel: "Com SP", tag: "Clássica", featured: false,
+          dir: "logos/proposta-d-editorial-sp", title: "Editorial Esmeralda SP",
+          type: "Moldura lapidada + monograma serifado escalonado",
+          why: "Ar de boutique patrimonial e curadoria pessoal. A moldura octogonal em Borgonha/Ouro abraça um SP clássico em Baskerville.",
+          risk: "Detalhes serifados finos ficam mais discretos em 16 px (o favicon usa versão reforçada)."
+        },
+        {
+          id: "e", code: "Proposta E", groupLabel: "Com SP", tag: "Leve", featured: false,
+          dir: "logos/proposta-e-galeria-vazada", title: "Galeria Vazada Optima",
+          type: "Arco em linha fina + iniciais arquitetônicas",
+          why: "Elegância luminosa e muito leve. Como o arco é vazado, a marca d'água deixa quase toda a foto do imóvel respirar.",
+          risk: "Mais sutil que blocos sólidos em placas vistas de muito longe."
+        },
+        {
+          id: "f", code: "Proposta F", groupLabel: "Com SP", tag: "Circular", featured: false,
+          dir: "logos/proposta-f-medalhao-circular", title: "Medalhão Solar SP",
+          type: "Selo circular aberto com losangos norte/sul",
+          why: "Encaixe natural no avatar redondo do WhatsApp Business e do Instagram (@stephaniepiva) e harmônico em qualquer canto de foto.",
+          risk: "Em 16 px, os dois pequenos losangos funcionam mais como brilho do que forma detalhada."
+        },
+        {
+          id: "g", code: "Proposta G", groupLabel: "Com SP", tag: "Minimalista", featured: false,
+          dir: "logos/proposta-g-curadoria-sp", title: "Curadoria SP",
+          type: "Monoline fino geométrico com cantoneiras",
+          why: "Estética contemporânea de arquitetura e design de interiores: lembra o enquadramento de uma curadoria bem feita.",
+          risk: "Visual bastante minimalista — menos tradicional que a D e a C."
+        }
       ];
 
-      document.getElementById("gridNonSp").innerHTML = OPTIONS.map(function (p) {
+      var ALL_OPTIONS = NON_SP.concat(WITH_SP);
+
+      function renderCard(p) {
+        var displayId = p.id.toUpperCase();
+        var copyText = p.code + " · " + p.title + " (" + p.groupLabel + ")";
         return (
           '<article class="prop-card' + (p.featured ? ' featured' : '') + '">' +
             '<div class="prop-head">' +
-              '<div><h3>' + p.id + ' · ' + p.title + '</h3><div class="prop-type">' + p.type + '</div></div>' +
+              '<div><h3>' + displayId + ' · ' + p.title + '</h3><div class="prop-type">' + p.type + '</div></div>' +
               '<span class="badge-tag' + (p.featured ? ' novo' : '') + '">' + p.tag + '</span>' +
             '</div>' +
             '<div class="sym-stage"><img src="' + p.dir + '/symbol-mineral.svg" alt="' + p.title + '"></div>' +
@@ -475,21 +513,24 @@
             '</div>' +
             '<div class="card-actions">' +
               '<button type="button" class="btn-prev" data-preview="' + p.id + '">Testar no topo</button>' +
-              '<button type="button" class="btn-pick" data-copy="Opção ' + p.id + ' · ' + p.title + ' (sem SP)">Escolher esta</button>' +
+              '<button type="button" class="btn-pick" data-copy="' + copyText + '">Escolher esta</button>' +
             '</div>' +
           '</article>'
         );
-      }).join("");
+      }
+
+      document.getElementById("gridNonSp").innerHTML = NON_SP.map(renderCard).join("");
+      document.getElementById("gridSp").innerHTML = WITH_SP.map(renderCard).join("");
 
       function renderWm(photoSrc) {
         var op = (Number(document.getElementById("wmOpacity").value) / 100).toFixed(2);
-        document.getElementById("wmGrid").innerHTML = OPTIONS.map(function (p) {
+        document.getElementById("wmGrid").innerHTML = ALL_OPTIONS.map(function (p) {
           return (
             '<article class="wm-card">' +
-              '<h4>' + p.id + ' · ' + p.title + ' <small>Sem SP</small></h4>' +
+              '<h4>' + p.id.toUpperCase() + ' · ' + p.title + ' <small>' + p.groupLabel + '</small></h4>' +
               '<div class="wm-frame">' +
                 '<img class="photo" src="' + photoSrc + '" alt="' + p.title + '">' +
-                '<img class="wm-mark" src="' + p.dir + '/watermark-white.svg" alt="Marca d\'água ' + p.id + '" style="opacity:' + op + ';">' +
+                '<img class="wm-mark" src="' + p.dir + '/watermark-white.svg" alt="Marca d\'água ' + p.id.toUpperCase() + '" style="opacity:' + op + ';">' +
               '</div>' +
             '</article>'
           );
@@ -497,12 +538,8 @@
       }
       renderWm("assets/santorini-sala.jpg");
 
-      document.getElementById("oldGrid").innerHTML = OLD_SP.map(function (o) {
-        return '<div class="old-mini"><img src="' + o.dir + '/symbol-mineral.svg" alt="' + o.label + '"><span>' + o.label + '</span></div>';
-      }).join("");
-
       function selectPreview(id, scrollTop) {
-        var p = OPTIONS.find(function (x) { return x.id === id; });
+        var p = ALL_OPTIONS.find(function (x) { return x.id === id; });
         if (!p) return;
         document.querySelectorAll(".sw-btn").forEach(function (b) {
           b.classList.toggle("active", b.getAttribute("data-pick") === id);
@@ -511,7 +548,7 @@
         document.getElementById("dynFavicon").href = p.dir + "/favicon-16.svg";
         document.getElementById("liveNavLogo").src = p.dir + "/lockup-mineral.svg";
         document.getElementById("liveHeroLogo").src = p.dir + "/lockup-reverse.svg";
-        document.getElementById("liveLabel").textContent = "Opção " + p.id + " · " + p.title;
+        document.getElementById("liveLabel").textContent = p.code + " · " + p.title + " (" + p.groupLabel + ")";
         if (scrollTop) {
           document.getElementById("liveStage").scrollIntoView({ behavior: "smooth", block: "center" });
         }
@@ -527,7 +564,7 @@
         var pick = ev.target.closest("[data-copy]");
         if (pick) {
           var nome = pick.getAttribute("data-copy");
-          var msg = "Oi! Das novas logos sem SP da Stephanie Piva de Carvalho (CRECI-SP 338552) na paleta Mineral, gostei mais da " + nome + ". Pode seguir com o pacote final!";
+          var msg = "Oi! Das opções de logo da Stephanie Piva de Carvalho (CRECI-SP 338552) na paleta Mineral, gostei mais da " + nome + ". Pode seguir com o pacote final!";
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(msg).then(function () { showToast("Escolha copiada! Cole no WhatsApp."); }).catch(function () { fallback(msg); });
           } else { fallback(msg); }
